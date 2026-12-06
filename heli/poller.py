@@ -18,6 +18,8 @@ from pathlib import Path
 from .core import (HELIPAD, Params, Point, Track, assess, detect_landing, fetch,
                    haversine_km, is_helicopter, point_from_ac)
 
+EXIT_BLOCKED = 3  # adsb.lol har avvist (429) i over blocked_exit_s; ny maskin/IP trengs
+
 DEFAULTS = {
     "ntfy_server": "https://ntfy.sh",
     "ntfy_topic": "",
@@ -74,6 +76,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
     started = time.time()
     fails = 0
     polls = 0
+    blocked_since = None
     last_hb = time.time()
     log.write("status", {"event": "start", "dry_run": cfg["dry_run"], "ntfy_configured": bool(cfg.get("ntfy_topic")), "params": prm.__dict__})
     while True:
@@ -84,6 +87,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
         try:
             acs = fetch(cfg["radius_nm"])
             fails = 0
+            blocked_since = None
         except urllib.error.HTTPError as e:
             fails += 1
             retry = e.headers.get("Retry-After") if e.headers else None
@@ -91,6 +95,11 @@ def run(cfg: dict, max_runtime_s: float | None = None):
             log.write("status", {"event": event, "http_status": e.code, "retry_after": retry,
                                  "error": str(e)[:300], "fails": fails})
             print(f"{event}: HTTP {e.code} (retry-after {retry})", file=sys.stderr, flush=True)
+            if e.code == 429:
+                blocked_since = blocked_since or time.time()
+                if time.time() - blocked_since > cfg.get("blocked_exit_s", 600):
+                    log.write("status", {"event": "exit_blocked", "blocked_min": round((time.time() - blocked_since) / 60, 1)})
+                    sys.exit(EXIT_BLOCKED)
             wait = float(retry) if retry and retry.isdigit() else 60 * min(fails, 3)
             time.sleep(min(300, wait))
             continue

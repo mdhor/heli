@@ -37,6 +37,11 @@ while [ "$(date +%s)" -lt "$END" ]; do
   sleep 60
   if ! kill -0 "$PID" 2>/dev/null; then
     wait "$PID"; RC=$?
+    if [ "$RC" -eq 3 ]; then
+      echo "::warning::adsb.lol avviser denne maskinen (429), avslutter så neste jobb får ny IP"
+      [ -z "${QUEUED:-}" ] && gh workflow run poll.yml --ref main && QUEUED=1
+      break
+    fi
     if [ "$RC" -ne 0 ]; then
       CRASHES=$((CRASHES + 1)); echo "::error::polleren krasjet (exit $RC), starter på nytt"
     fi

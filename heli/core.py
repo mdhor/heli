@@ -170,10 +170,12 @@ def detect_landing(tr: Track, approach_km: float = 3.0) -> bool:
     return any(haversine_km((q.lat, q.lon), HELIPAD) > approach_km for q in tr.points[:-1])
 
 
-def point_from_ac(ac: dict, now: float) -> Point | None:
+def point_from_ac(ac: dict, now: float, max_age_s: float = 60.0) -> Point | None:
     if ac.get("lat") is None or ac.get("lon") is None:
         return None
     seen = float(ac.get("seen_pos", ac.get("seen", 0)) or 0)
+    if seen > max_age_s:  # adsb.lol beholder siste posisjon en stund etter at transponderen er slått av
+        return None
     alt = ac.get("alt_baro")
     alt = None if alt == "ground" else (float(alt) if alt is not None else None)
     return Point(t=now - seen, lat=float(ac["lat"]), lon=float(ac["lon"]), alt=alt,

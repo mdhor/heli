@@ -1,6 +1,6 @@
 import unittest
 
-from heli.core import HELIPAD, OTHER_PADS, Params, Point, Track, assess, bearing_deg, detect_landing, haversine_km
+from heli.core import point_from_ac, HELIPAD, OTHER_PADS, Params, Point, Track, assess, bearing_deg, detect_landing, haversine_km
 from heli.evaluate import replay, score
 
 
@@ -53,6 +53,12 @@ class Core(unittest.TestCase):
         rows = fly((63.37, 10.08), OTHER_PADS["Rosten (luftambulansebase)"], land=False)
         a, _ = replay(rows, Params())
         self.assertEqual(a, [])
+
+    def test_stale_position_ignored(self):
+        ac = {"lat": 63.42, "lon": 10.39, "alt_baro": "ground", "gs": 0, "seen_pos": 600}
+        self.assertIsNone(point_from_ac(ac, 1000.0))
+        ac["seen_pos"] = 2
+        self.assertIsNotNone(point_from_ac(ac, 1000.0))
 
 
 if __name__ == "__main__":

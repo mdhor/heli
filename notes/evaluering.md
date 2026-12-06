@@ -8,4 +8,4 @@
 - 06.12 17:43: stabil drift, to enkeltstående fetch_error (17:01, 17:06), ingen 429, ingen nye landinger. Ingen endring.
 - 06.12 18:43: stabil drift, ingen feil, ingen nye landinger. Ingen endring.
 - 06.12 19:43: stabil drift, ingen feil, ingen nye landinger.
-- 06.12 19:43: ny 429-sperre fra 20:00 (ca. 4 t etter forrige). Polleren avslutter nå etter 10 min sperre og jobben gir plass til ny maskin. Byttet maskin manuelt nå.
+- 06.12 19:43: ny 429-sperre fra 19:00 (ca. 4 t etter forrige). Polleren avslutter nå etter 10 min sperre og jobben gir plass til ny maskin. Byttet maskin manuelt nå.

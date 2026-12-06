@@ -72,7 +72,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
     tracks: dict[str, Track] = {}
     started = time.time()
     fails = 0
-    log.write("status", {"event": "start", "dry_run": cfg["dry_run"], "params": prm.__dict__})
+    log.write("status", {"event": "start", "dry_run": cfg["dry_run"], "ntfy_configured": bool(cfg.get("ntfy_topic")), "params": prm.__dict__})
     while True:
         loop_t = time.time()
         if max_runtime_s and loop_t - started > max_runtime_s:

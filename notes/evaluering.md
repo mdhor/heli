@@ -1,0 +1,1 @@
+- 06.12 10:43: poll kjører (startet 09:59, ntfy satt, ingen feil), ingen helikoptre siste time. Backtest uendret: 7/7 landinger varslet, 1 falskt, median 3 min. Ingen endring.

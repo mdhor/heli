@@ -156,15 +156,18 @@ def assess(tr: Track, now: float, prm: Params) -> dict | None:
             "closing_kmh": closing_kmh, "xt_km": xt_target}
 
 
-def detect_landing(tr: Track) -> bool:
-    """Sant hvis siste punkter viser helikopteret lavt og sakte ved helipad."""
+def detect_landing(tr: Track, approach_km: float = 3.0) -> bool:
+    """Sant hvis helikopteret nå er lavt og sakte ved helipad OG kom inn utenfra.
+
+    Krever et tidligere punkt (innen sporets historikk) lenger enn approach_km unna,
+    slik at avganger og helikoptre som allerede står på plassen ikke telles som landinger.
+    """
     p = tr.last
-    d = haversine_km((p.lat, p.lon), HELIPAD)
-    if d > 1.0:
+    if haversine_km((p.lat, p.lon), HELIPAD) > 1.0:
         return False
-    low = p.alt is None or p.alt < 1200
-    slow = p.gs is None or p.gs < 40
-    return low and slow
+    if not ((p.alt is None or p.alt < 1200) and (p.gs is None or p.gs < 40)):
+        return False
+    return any(haversine_km((q.lat, q.lon), HELIPAD) > approach_km for q in tr.points[:-1])
 
 
 def point_from_ac(ac: dict, now: float) -> Point | None:

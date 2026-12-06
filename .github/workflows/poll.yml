@@ -20,5 +20,6 @@ jobs:
         with: { python-version: "3.12" }
       - name: Kjør poller og lagre logg hver halvtime
         env:
+          TZ: Europe/Oslo
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: bash scripts/ci_poll.sh 340

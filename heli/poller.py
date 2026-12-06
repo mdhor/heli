@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -81,9 +82,20 @@ def run(cfg: dict, max_runtime_s: float | None = None):
         try:
             acs = fetch(cfg["radius_nm"])
             fails = 0
+        except urllib.error.HTTPError as e:
+            fails += 1
+            retry = e.headers.get("Retry-After") if e.headers else None
+            event = "rate_limited" if e.code == 429 else "fetch_error"
+            log.write("status", {"event": event, "http_status": e.code, "retry_after": retry,
+                                 "error": str(e)[:300], "fails": fails})
+            print(f"{event}: HTTP {e.code} (retry-after {retry})", file=sys.stderr, flush=True)
+            wait = float(retry) if retry and retry.isdigit() else cfg["interval_s"] * (2 ** min(fails, 4))
+            time.sleep(min(300, wait))
+            continue
         except Exception as e:  # noqa: BLE001
             fails += 1
-            log.write("status", {"event": "fetch_error", "error": str(e)[:300], "fails": fails})
+            log.write("status", {"event": "fetch_error", "error": f"{type(e).__name__}: {e}"[:300], "fails": fails})
+            print(f"fetch_error: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
             time.sleep(min(300, cfg["interval_s"] * (2 ** min(fails, 4))))
             continue
         now = time.time()
@@ -146,6 +158,8 @@ def main(argv=None):
     if a.log_dir:
         cfg["log_dir"] = a.log_dir
     if a.test_ntfy:
+        if not cfg.get("ntfy_topic"):
+            sys.exit("ntfy_topic/NTFY_TOPIC er ikke satt")
         ntfy(cfg, "Test fra helikopter-ntfy", "Hvis du ser dette, virker varslene.", prio="default")
         print("sendt")
         return

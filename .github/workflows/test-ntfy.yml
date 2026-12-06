@@ -1,0 +1,14 @@
+name: test-ntfy
+# Sender ett testvarsel til ntfy-emnet i hemmeligheten NTFY_TOPIC. Feiler hvis emnet mangler.
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          TZ: Europe/Oslo
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m heli.poller --config ci-config.json --test-ntfy

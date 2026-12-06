@@ -5,12 +5,19 @@ python -m heli.evaluate --log-dir logs [--since-hours 24] [--grid]
 from __future__ import annotations
 
 import argparse
+import collections
+import datetime as dt
 import glob
 import itertools
 import json
 import statistics
 import time
 from pathlib import Path
+try:
+    from zoneinfo import ZoneInfo
+    OSLO = ZoneInfo("Europe/Oslo")
+except Exception:  # noqa: BLE001  (Windows uten tzdata: bruk lokal tid)
+    OSLO = None
 
 from .core import HELIPAD, Params, Point, Track, assess, detect_landing, haversine_km
 
@@ -53,17 +60,18 @@ def replay(rows, prm: Params):
 
 
 def score(alerts, landings, max_lead_min=60):
-    matched_alerts, leads, missed = set(), [], []
-    for L in landings:
-        cands = [i for i, a in enumerate(alerts)
-                 if a["hex"] == L["hex"] and 0 <= L["ts"] - a["ts"] <= max_lead_min * 60]
+    """Hvert varsel kan bare telle for én landing (den første etter varselet)."""
+    used, leads, missed = set(), [], []
+    for L in sorted(landings, key=lambda x: x["ts"]):
+        cands = [i for i, a in enumerate(alerts) if i not in used
+                 and a["hex"] == L["hex"] and 0 <= L["ts"] - a["ts"] <= max_lead_min * 60]
         if cands:
             i = min(cands, key=lambda i: alerts[i]["ts"])
-            matched_alerts.update(cands)
+            used.update(cands)  # senere varsler for samme innflyging er ikke falske
             leads.append((L["ts"] - alerts[i]["ts"]) / 60)
         else:
             missed.append(L)
-    fps = [a for i, a in enumerate(alerts) if i not in matched_alerts]
+    fps = [a for i, a in enumerate(alerts) if i not in used]
     return {
         "landinger": len(landings),
         "varsler": len(alerts),
@@ -78,7 +86,7 @@ def score(alerts, landings, max_lead_min=60):
 
 
 def fmt_ts(ts):
-    return time.strftime("%d.%m %H:%M", time.localtime(ts))
+    return dt.datetime.fromtimestamp(ts, OSLO).strftime("%d.%m %H:%M")
 
 
 def report(log_dir: str, since_hours: float | None, grid: bool):
@@ -108,6 +116,21 @@ def report(log_dir: str, since_hours: float | None, grid: bool):
         for sc, prm, s2 in res[:5]:
             out.append(f"- vindu {prm.window_min}, kurs ±{prm.max_heading_off}, tilnærming {prm.min_approach_s}s: "
                        f"treff {s2['treff']}/{s2['landinger']}, falske {s2['falske varsler']}, median {s2['median varslingstid min']} min")
+    # driftsstatus fra polleren
+    ev = collections.Counter()
+    for fn in sorted(glob.glob(str(Path(log_dir) / "status-*.jsonl"))):
+        for line in open(fn, encoding="utf-8"):
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if r["ts"] >= since:
+                ev[r.get("event")] += 1
+                if r.get("event") == "start":
+                    ev["ntfy_configured=" + str(r.get("ntfy_configured"))] += 1
+    if ev:
+        out.append("\n## Drift")
+        out += [f"- {k}: {v}" for k, v in sorted(ev.items())]
     # helikoptre sett
     seen = {}
     for r in rows:

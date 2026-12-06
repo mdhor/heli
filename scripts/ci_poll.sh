@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Kjør polleren i $1 minutter og push logger til grenen "data" hver 30. minutt.
+# Sjekker main hvert minutt: ny commit (f.eks. dry_run=false i ci-config.json) tas i bruk med en gang.
+# Krasjer polleren, startes den på nytt, men jobben avsluttes med feil så det synes i Actions.
 set -u
 MINUTES=${1:-340}
+END=$(( $(date +%s) + MINUTES * 60 ))
 git config user.name "helikopter-ntfy bot"
 git config user.email "actions@users.noreply.github.com"
 if git fetch -q origin data:data 2>/dev/null; then
@@ -10,16 +13,41 @@ else
   git worktree add -q --orphan -b data /tmp/data
 fi
 mkdir -p /tmp/data/logs
-ARGS="--config ci-config.json --max-runtime-min $MINUTES --log-dir /tmp/data/logs"
-python -m heli.poller $ARGS &
-PID=$!
+CRASHES=0
+PID=""
+
+start() {
+  local left=$(( (END - $(date +%s)) / 60 ))
+  [ "$left" -lt 1 ] && return 1
+  echo "start poller $(git rev-parse --short HEAD), $left min igjen, dry_run=$(python -c 'import json;print(json.load(open("ci-config.json"))["dry_run"])'), ntfy_topic satt=$([ -n "${NTFY_TOPIC:-}" ] && echo ja || echo NEI)"
+  python -m heli.poller --config ci-config.json --max-runtime-min "$left" --log-dir /tmp/data/logs &
+  PID=$!
+}
 push() {
   ( cd /tmp/data
     git add -A logs && git commit -qm "logg $(date -u +%FT%TZ)" || exit 0
     for i in 1 2 3; do git push -q origin HEAD:data && break; git pull -q --rebase origin data; done )
 }
-while kill -0 $PID 2>/dev/null; do
-  for i in $(seq 1 60); do kill -0 $PID 2>/dev/null || break; sleep 30; done
-  push
+
+start
+LAST_PUSH=$(date +%s)
+while [ "$(date +%s)" -lt "$END" ]; do
+  sleep 60
+  if ! kill -0 "$PID" 2>/dev/null; then
+    wait "$PID"; RC=$?
+    if [ "$RC" -ne 0 ]; then
+      CRASHES=$((CRASHES + 1)); echo "::error::polleren krasjet (exit $RC), starter på nytt"
+    fi
+    start || break
+  fi
+  if git fetch -q origin main && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+    echo "ny kode på main, bytter til $(git rev-parse --short origin/main)"
+    kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
+    git reset -q --hard origin/main
+    start || break
+  fi
+  if [ $(( $(date +%s) - LAST_PUSH )) -ge 1800 ]; then push; LAST_PUSH=$(date +%s); fi
 done
+kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
 push
+if [ "$CRASHES" -gt 0 ]; then echo "::error::polleren krasjet $CRASHES gang(er)"; exit 1; fi

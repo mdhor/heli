@@ -28,3 +28,13 @@
 {"ts": 1796561620.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 5}
 {"ts": 1796561801.2, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 6}
 {"ts": 1796561981.6, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 7}
+{"ts": 1796562162.0, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 8}
+{"ts": 1796562342.5, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 9}
+{"ts": 1796562523.1, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 10}
+{"ts": 1796562703.6, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 11}
+{"ts": 1796562884.3, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 12}
+{"ts": 1796563064.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 13}
+{"ts": 1796563245.3, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 14}
+{"ts": 1796563425.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 15}
+{"ts": 1796563606.3, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 16}
+{"ts": 1796563786.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 17}

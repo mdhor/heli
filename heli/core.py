@@ -22,11 +22,7 @@ HELI_TYPES = {
     "B06", "B407", "B412", "B429", "B505", "R44", "R66", "R22", "BK17", "MI8",
 }
 
-SOURCES = [
-    "https://api.adsb.lol/v2/point/{lat}/{lon}/{nm}",
-    "https://api.airplanes.live/v2/point/{lat}/{lon}/{nm}",
-    "https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lon}/dist/{nm}",
-]
+SOURCE = "https://api.adsb.lol/v2/point/{lat}/{lon}/{nm}"
 
 USER_AGENT = "helikopter-ntfy/1.0 (personal hobby poller)"
 
@@ -58,20 +54,13 @@ def is_helicopter(ac: dict) -> bool:
     return False
 
 
-def fetch(nm: int, timeout: float = 15.0) -> tuple[list[dict], str]:
-    """Hent fly innen nm nautiske mil fra helipad. Prøver kildene i rekkefølge."""
-    last_err = None
-    for tmpl in SOURCES:
-        url = tmpl.format(lat=HELIPAD[0], lon=HELIPAD[1], nm=nm)
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                data = json.load(r)
-            ac = data.get("ac") or data.get("aircraft") or []
-            return ac, url.split("/")[2]
-        except Exception as e:  # noqa: BLE001
-            last_err = e
-    raise RuntimeError(f"alle kilder feilet: {last_err}")
+def fetch(nm: int, timeout: float = 15.0) -> list[dict]:
+    """Hent fly innen nm nautiske mil fra helipad (adsb.lol)."""
+    url = SOURCE.format(lat=HELIPAD[0], lon=HELIPAD[1], nm=nm)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = json.load(r)
+    return data.get("ac") or []
 
 
 @dataclass

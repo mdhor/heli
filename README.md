@@ -3,7 +3,7 @@
 Varsler via [ntfy](https://ntfy.sh) når et helikopter ser ut til å lande på St. Olavs hospital om 20–30 minutter.
 
 ## Hvordan det virker
-- Henter åpne ADS-B-data (adsb.lol, med airplanes.live og adsb.fi som reserve) innen 100 nm hvert 20. sekund.
+- Henter åpne ADS-B-data fra adsb.lol innen 100 nm hvert 20. sekund.
 - Følger helikoptre (kategori A7 eller kjente helikoptertyper). Luftambulansen sender med kallesignal `DOC`.
 - Varsler når et helikopter i fart har kurs mot St. Olavs (kurslinjen passerer nær helipaden), avstanden har minket jevnt i minst 90 s, og beregnet ankomst er under 30 min.
 - Logger alle observasjoner, varsler og registrerte landinger i `logs/` som JSONL.

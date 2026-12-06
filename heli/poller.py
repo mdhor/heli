@@ -79,7 +79,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
             log.write("status", {"event": "stop", "reason": "max_runtime"})
             return
         try:
-            acs, src = fetch(cfg["radius_nm"])
+            acs = fetch(cfg["radius_nm"])
             fails = 0
         except Exception as e:  # noqa: BLE001
             fails += 1
@@ -125,7 +125,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
                 log.write("landing", {"hex": h, "label": label(tr), "alerted_at": tr.alerted_at,
                                       "lead_min": round((now - tr.alerted_at) / 60, 1) if tr.alerted_at else None})
         if snap:
-            log.write("obs", {"src": src, "n_ac": len(acs), "helis": snap})
+            log.write("obs", {"n_ac": len(acs), "helis": snap})
         # rydd gamle spor
         for h in [h for h, t in tracks.items() if now - t.last.t > 1800]:
             del tracks[h]

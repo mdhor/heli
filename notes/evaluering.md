@@ -6,3 +6,4 @@
 - 06.12 15:43: ny runner fungerer (start 14:44, 61 polls siste 30 min, ingen 429). Venter på Mattias sitt valg om kjørested. Backtest uendret.
 - 06.12 16:43: stabil drift, ingen 429, ingen nye helikoptre/landinger. Ingen endring.
 - 06.12 17:43: stabil drift, to enkeltstående fetch_error (17:01, 17:06), ingen 429, ingen nye landinger. Ingen endring.
+- 06.12 18:43: stabil drift, ingen feil, ingen nye landinger. Ingen endring.

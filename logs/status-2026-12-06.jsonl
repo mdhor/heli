@@ -68,3 +68,4 @@
 {"ts": 1796591793.2, "kind": "status", "event": "heartbeat", "polls": 60, "n_ac": 9, "n_heli": 0}
 {"ts": 1796593622.8, "kind": "status", "event": "heartbeat", "polls": 61, "n_ac": 3, "n_heli": 0}
 {"ts": 1796595017.9, "kind": "status", "event": "fetch_error", "error": "TimeoutError: The read operation timed out", "fails": 1}
+{"ts": 1796595438.3, "kind": "status", "event": "heartbeat", "polls": 58, "n_ac": 2, "n_heli": 0}

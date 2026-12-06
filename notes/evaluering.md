@@ -1,3 +1,4 @@
 - 06.12 10:43: poll kjører (startet 09:59, ntfy satt, ingen feil), ingen helikoptre siste time. Backtest uendret: 7/7 landinger varslet, 1 falskt, median 3 min. Ingen endring.
 - 06.12 11:43: ingen logg-push siden 10:29 (ingen helikoptre, ingen statuslinjer) og cron har ikke startet jobber. La til heartbeat hvert 30. min og selv-kø av neste poll-jobb. Backtest uendret (7/7, 1 falskt, median 3 min).
 - 06.12 12:43: DOC42 landet 12:16, ville varslet 12:07 (9 min). Ignorerer nå foreldede posisjoner (seen_pos>60 s). Backtest 8/8, 1 falskt, median 4.3 min.
+- 06.12 13:43: ekte varsler på 13:01 (dry_run=false, ntfy ok). adsb.lol svarte 429 fra 12:45, minst til 13:26. Endret til 30 s intervall, 70 nm radius og lineær backoff. Følg med neste time.

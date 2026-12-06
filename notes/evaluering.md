@@ -12,3 +12,4 @@
 - 06.12 20:43: backtest utvidet til 26.11–05.12 (10 dager). Totalt 30 landinger, 29 varslet, 6 falske, median 5.7 min, 7 % fikk 20+ min. Falske: 3 redningshelikopter (søk/snu), 2 LN-OTJ til Rosten, 1 forbiflyging. For få av hver type til å endre. Tilnærming 150 s gir 4 falske men 1 min kortere varsel, så ingen endring. Drift: maskinbyttet 19:45 virker.
 - 06.12 21:43: stabil drift (én fetch_error 21:08), ingen nye landinger. Ingen endring.
 - 06.12 22:43: stabil drift, ingen nye landinger. Ingen endring.
+- 06.12 23:43: stabil drift, ingen nye landinger. Ingen endring.

@@ -1,5 +1,5 @@
 name: poll (prøveperiode)
-# Kjører polleren i prøvemodus (ingen varsler) og lagrer loggene i grenen "data".
+# Kjører polleren (prøvemodus styres av dry_run i ci-config.json, ntfy-emnet ligger i hemmeligheten NTFY_TOPIC) og lagrer loggene i grenen "data".
 # Timesplan + concurrency gjør at en ny jobb står klar når den forrige slutter (maks 6 t per jobb).
 on:
   schedule:
@@ -20,6 +20,5 @@ jobs:
         with: { python-version: "3.12" }
       - name: Kjør poller og lagre logg hver halvtime
         env:
-          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: bash scripts/ci_poll.sh 340

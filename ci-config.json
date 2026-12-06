@@ -1,0 +1,6 @@
+{
+  "dry_run": true,
+  "interval_s": 20,
+  "radius_nm": 100,
+  "params": {}
+}

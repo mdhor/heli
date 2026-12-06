@@ -10,8 +10,7 @@ else
   git worktree add -q --orphan -b data /tmp/data
 fi
 mkdir -p /tmp/data/logs
-ARGS="--config none --max-runtime-min $MINUTES --log-dir /tmp/data/logs"
-[ "${DRY_RUN:-true}" = "true" ] && ARGS="$ARGS --dry-run"
+ARGS="--config ci-config.json --max-runtime-min $MINUTES --log-dir /tmp/data/logs"
 python -m heli.poller $ARGS &
 PID=$!
 push() {

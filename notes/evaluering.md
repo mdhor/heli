@@ -4,3 +4,4 @@
 - 06.12 13:43: ekte varsler på 13:01 (dry_run=false, ntfy ok). adsb.lol svarte 429 fra 12:45, minst til 13:26. Endret til 30 s intervall, 70 nm radius og lineær backoff. Følg med neste time.
 - 06.12 14:43: 429 fortsatte også med 30 s/70 nm (én forespørsel per 3 min) fra 12:45 til 14:30, altså trolig IP-sperre. Startet poll-jobben på ny runner. Spurte Mattias om GT-PC / annen kilde.
 - 06.12 15:43: ny runner fungerer (start 14:44, 61 polls siste 30 min, ingen 429). Venter på Mattias sitt valg om kjørested. Backtest uendret.
+- 06.12 16:43: stabil drift, ingen 429, ingen nye helikoptre/landinger. Ingen endring.

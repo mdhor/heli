@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   poll:
     runs-on: ubuntu-latest
@@ -21,5 +22,6 @@ jobs:
       - name: Kjør poller og lagre logg hver halvtime
         env:
           TZ: Europe/Oslo
+          GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: bash scripts/ci_poll.sh 340

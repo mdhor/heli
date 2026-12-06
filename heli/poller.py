@@ -73,6 +73,8 @@ def run(cfg: dict, max_runtime_s: float | None = None):
     tracks: dict[str, Track] = {}
     started = time.time()
     fails = 0
+    polls = 0
+    last_hb = time.time()
     log.write("status", {"event": "start", "dry_run": cfg["dry_run"], "ntfy_configured": bool(cfg.get("ntfy_topic")), "params": prm.__dict__})
     while True:
         loop_t = time.time()
@@ -99,7 +101,11 @@ def run(cfg: dict, max_runtime_s: float | None = None):
             time.sleep(min(300, cfg["interval_s"] * (2 ** min(fails, 4))))
             continue
         now = time.time()
+        polls += 1
         helis = [a for a in acs if is_helicopter(a)]
+        if now - last_hb >= 1800:
+            log.write("status", {"event": "heartbeat", "polls": polls, "n_ac": len(acs), "n_heli": len(helis)})
+            last_hb, polls = now, 0
         snap = []
         for a in helis:
             p = point_from_ac(a, now)

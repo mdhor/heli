@@ -3,6 +3,8 @@
 # Sjekker main hvert minutt: ny commit (f.eks. dry_run=false i ci-config.json) tas i bruk med en gang.
 # Krasjer polleren, startes den på nytt, men jobben avsluttes med feil så det synes i Actions.
 set -u
+# Kjør fra en kopi: skriptet selv oppdateres når main endres underveis.
+if [ -z "${CI_POLL_COPY:-}" ]; then cp "$0" /tmp/ci_poll_run.sh; CI_POLL_COPY=1 exec bash /tmp/ci_poll_run.sh "$@"; fi
 MINUTES=${1:-340}
 END=$(( $(date +%s) + MINUTES * 60 ))
 git config user.name "helikopter-ntfy bot"
@@ -47,6 +49,10 @@ while [ "$(date +%s)" -lt "$END" ]; do
     start || break
   fi
   if [ $(( $(date +%s) - LAST_PUSH )) -ge 1800 ]; then push; LAST_PUSH=$(date +%s); fi
+  # Sett neste jobb i kø 10 min før slutt, så den tar over uten opphold (concurrency holder den igjen)
+  if [ -z "${QUEUED:-}" ] && [ $(( END - $(date +%s) )) -le 600 ]; then
+    gh workflow run poll.yml --ref main && QUEUED=1 && echo "neste poll-jobb satt i kø"
+  fi
 done
 kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
 push

@@ -1,0 +1,62 @@
+name: backtest (historiske data)
+# Henter adsb.lol sine daglige historikkfiler, plukker ut norske helikopterspor rundt Trondheim
+# og lagrer dem som obs-logg (artefakt + grenen "data" under history/).
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Antall dager bakover (fra i går)"
+        default: "14"
+      offset:
+        description: "Start så mange dager før i går"
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  dates:
+    runs-on: ubuntu-latest
+    outputs:
+      dates: ${{ steps.d.outputs.dates }}
+    steps:
+      - id: d
+        run: |
+          python3 - <<PY >> "$GITHUB_OUTPUT"
+          import datetime as dt, json
+          n=int("${{ inputs.days }}"); o=int("${{ inputs.offset }}")
+          t=dt.date.today()-dt.timedelta(days=1+o)
+          print("dates="+json.dumps([(t-dt.timedelta(days=i)).isoformat() for i in range(n)]))
+          PY
+  extract:
+    needs: dates
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        date: ${{ fromJson(needs.dates.outputs.dates) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Last ned og pakk ut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/history_day.sh "${{ matrix.date }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hist-${{ matrix.date }}
+          path: out/
+          if-no-files-found: warn
+  collect:
+    needs: extract
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: arts, pattern: hist-*, merge-multiple: true }
+      - name: Lagre i data-grenen
+        run: |
+          git config user.name "helikopter-ntfy bot"; git config user.email "actions@users.noreply.github.com"
+          if git fetch -q origin data:data; then git worktree add -q /tmp/data data; else git worktree add -q --orphan -b data /tmp/data; fi
+          mkdir -p /tmp/data/history && cp arts/*.jsonl /tmp/data/history/ 2>/dev/null || true
+          cd /tmp/data && git add -A history && git commit -qm "historikk" && git push -q origin HEAD:data || true

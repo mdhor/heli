@@ -1,0 +1,25 @@
+name: poll (prøveperiode)
+# Kjører polleren i prøvemodus (ingen varsler) og lagrer loggene i grenen "data".
+# Timesplan + concurrency gjør at en ny jobb står klar når den forrige slutter (maks 6 t per jobb).
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: poll
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Kjør poller og lagre logg hver halvtime
+        env:
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: bash scripts/ci_poll.sh 340

@@ -1,0 +1,156 @@
+"""Poller: sjekker luftrommet jevnlig og varsler via ntfy før helikopter lander på St. Olavs.
+
+Kjør:  python -m heli.poller --config config.json
+Prøvemodus (ingen varsler, bare logg):  --dry-run
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+from .core import (HELIPAD, Params, Point, Track, assess, detect_landing, fetch,
+                   haversine_km, is_helicopter, point_from_ac)
+
+DEFAULTS = {
+    "ntfy_server": "https://ntfy.sh",
+    "ntfy_topic": "",
+    "interval_s": 20,
+    "radius_nm": 100,
+    "log_dir": "logs",
+    "dry_run": False,
+    "params": {},
+}
+
+
+def load_config(path: str | None) -> dict:
+    cfg = dict(DEFAULTS)
+    if path and Path(path).exists():
+        cfg.update(json.loads(Path(path).read_text(encoding="utf-8")))
+    if os.environ.get("NTFY_TOPIC"):
+        cfg["ntfy_topic"] = os.environ["NTFY_TOPIC"]
+    return cfg
+
+
+class Logger:
+    def __init__(self, log_dir: str):
+        self.dir = Path(log_dir)
+        self.dir.mkdir(parents=True, exist_ok=True)
+
+    def write(self, kind: str, rec: dict):
+        day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        rec = {"ts": round(time.time(), 1), "kind": kind, **rec}
+        with open(self.dir / f"{kind}-{day}.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def ntfy(cfg: dict, title: str, msg: str, prio: str = "high", click: str | None = None):
+    if not cfg.get("ntfy_topic"):
+        return
+    body = {"topic": cfg["ntfy_topic"], "title": title, "message": msg, "tags": ["helicopter"],
+            "priority": {"default": 3, "high": 4, "urgent": 5}.get(prio, 4)}
+    if click:
+        body["click"] = click
+    req = urllib.request.Request(cfg["ntfy_server"].rstrip("/"), data=json.dumps(body).encode("utf-8"),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    urllib.request.urlopen(req, timeout=15).read()
+
+
+def label(tr: Track) -> str:
+    parts = [x for x in (tr.flight, tr.reg, tr.typ) if x]
+    return " / ".join(parts) or tr.hex
+
+
+def run(cfg: dict, max_runtime_s: float | None = None):
+    prm = Params(**cfg.get("params", {}))
+    log = Logger(cfg["log_dir"])
+    tracks: dict[str, Track] = {}
+    started = time.time()
+    fails = 0
+    log.write("status", {"event": "start", "dry_run": cfg["dry_run"], "params": prm.__dict__})
+    while True:
+        loop_t = time.time()
+        if max_runtime_s and loop_t - started > max_runtime_s:
+            log.write("status", {"event": "stop", "reason": "max_runtime"})
+            return
+        try:
+            acs, src = fetch(cfg["radius_nm"])
+            fails = 0
+        except Exception as e:  # noqa: BLE001
+            fails += 1
+            log.write("status", {"event": "fetch_error", "error": str(e)[:300], "fails": fails})
+            time.sleep(min(300, cfg["interval_s"] * (2 ** min(fails, 4))))
+            continue
+        now = time.time()
+        helis = [a for a in acs if is_helicopter(a)]
+        snap = []
+        for a in helis:
+            p = point_from_ac(a, now)
+            if p is None:
+                continue
+            h = a["hex"]
+            tr = tracks.get(h) or Track(hex=h)
+            tr.flight = (a.get("flight") or tr.flight or "").strip()
+            tr.reg = a.get("r") or tr.reg
+            tr.typ = a.get("t") or tr.typ
+            if not tr.points or p.t > tr.points[-1].t:
+                tr.add(p)
+            tracks[h] = tr
+            snap.append({"hex": h, "f": tr.flight, "r": tr.reg, "t": tr.typ, "lat": round(p.lat, 5),
+                         "lon": round(p.lon, 5), "alt": p.alt, "gs": p.gs, "trk": p.track,
+                         "d": round(haversine_km((p.lat, p.lon), HELIPAD), 2)})
+
+            res = assess(tr, now, prm)
+            if res and res.get("would"):
+                recently = tr.alerted_at and now - tr.alerted_at < prm.realert_after_s
+                if not recently:
+                    tr.alerted_at, tr.alert_eta_min = now, res["eta_min"]
+                    eta_clock = dt.datetime.fromtimestamp(now + res["eta_min"] * 60).strftime("%H:%M")
+                    rec = {"hex": h, "label": label(tr), **{k: round(v, 2) for k, v in res.items() if isinstance(v, float)}}
+                    log.write("alert", {**rec, "dry_run": cfg["dry_run"]})
+                    if not cfg["dry_run"]:
+                        try:
+                            ntfy(cfg, f"Helikopter mot St. Olavs ca. kl. {eta_clock}",
+                                 f"{label(tr)} er {res['dist_km']:.0f} km unna, ca. {res['eta_min']:.0f} min til landing.",
+                                 click=f"https://globe.adsb.lol/?icao={h}")
+                        except Exception as e:  # noqa: BLE001
+                            log.write("status", {"event": "ntfy_error", "error": str(e)[:300]})
+            if detect_landing(tr) and not (tr.landed_at and now - tr.landed_at < 1800):
+                tr.landed_at = now
+                log.write("landing", {"hex": h, "label": label(tr), "alerted_at": tr.alerted_at,
+                                      "lead_min": round((now - tr.alerted_at) / 60, 1) if tr.alerted_at else None})
+        if snap:
+            log.write("obs", {"src": src, "n_ac": len(acs), "helis": snap})
+        # rydd gamle spor
+        for h in [h for h, t in tracks.items() if now - t.last.t > 1800]:
+            del tracks[h]
+        time.sleep(max(1.0, cfg["interval_s"] - (time.time() - loop_t)))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config.json")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--max-runtime-min", type=float)
+    ap.add_argument("--log-dir")
+    ap.add_argument("--test-ntfy", action="store_true", help="send en testmelding og avslutt")
+    a = ap.parse_args(argv)
+    cfg = load_config(a.config)
+    if a.dry_run:
+        cfg["dry_run"] = True
+    if a.log_dir:
+        cfg["log_dir"] = a.log_dir
+    if a.test_ntfy:
+        ntfy(cfg, "Test fra helikopter-ntfy", "Hvis du ser dette, virker varslene.", prio="default")
+        print("sendt")
+        return
+    run(cfg, a.max_runtime_min * 60 if a.max_runtime_min else None)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

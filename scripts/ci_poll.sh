@@ -9,7 +9,9 @@ MINUTES=${1:-340}
 END=$(( $(date +%s) + MINUTES * 60 ))
 git config user.name "helikopter-ntfy bot"
 git config user.email "actions@users.noreply.github.com"
-if git fetch -q origin data:data 2>/dev/null; then
+if [ -d /tmp/data/.git ] || [ -f /tmp/data/.git ]; then
+  :  # startet på nytt med ny versjon av skriptet, data-worktree finnes allerede
+elif git fetch -q origin data:data 2>/dev/null; then
   git worktree add -q /tmp/data data
 else
   git worktree add -q --orphan -b data /tmp/data
@@ -51,6 +53,14 @@ while [ "$(date +%s)" -lt "$END" ]; do
     echo "ny kode på main, bytter til $(git rev-parse --short origin/main)"
     kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
     git reset -q --hard origin/main
+    if ! cmp -s scripts/ci_poll.sh /tmp/ci_poll_run.sh; then
+      echo "ci_poll.sh er endret, starter skriptet på nytt"
+      push
+      LEFT=$(( (END - $(date +%s)) / 60 ))
+      [ "$LEFT" -lt 1 ] && break
+      cp scripts/ci_poll.sh /tmp/ci_poll_run.sh
+      exec env QUEUED="${QUEUED:-}" bash /tmp/ci_poll_run.sh "$LEFT"
+    fi
     start || break
   fi
   if [ $(( $(date +%s) - LAST_PUSH )) -ge 1800 ]; then push; LAST_PUSH=$(date +%s); fi

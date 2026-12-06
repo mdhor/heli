@@ -91,7 +91,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
             log.write("status", {"event": event, "http_status": e.code, "retry_after": retry,
                                  "error": str(e)[:300], "fails": fails})
             print(f"{event}: HTTP {e.code} (retry-after {retry})", file=sys.stderr, flush=True)
-            wait = float(retry) if retry and retry.isdigit() else cfg["interval_s"] * (2 ** min(fails, 4))
+            wait = float(retry) if retry and retry.isdigit() else 60 * min(fails, 3)
             time.sleep(min(300, wait))
             continue
         except Exception as e:  # noqa: BLE001

@@ -31,7 +31,7 @@ start() {
 push() {
   ( cd /tmp/data
     git add -A logs && git commit -qm "logg $(date -u +%FT%TZ)" || exit 0
-    for i in 1 2 3; do git push -q origin HEAD:data && break; git pull -q --rebase origin data; done )
+    for i in 1 2 3; do timeout 120 git push -q origin HEAD:data && break; timeout 120 git pull -q --rebase origin data || git rebase --abort 2>/dev/null; done )
 }
 
 start
@@ -56,7 +56,7 @@ while [ "$(date +%s)" -lt "$END" ]; do
     kill -9 "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
     start || break
   fi
-  if git fetch -q origin main && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  if timeout 60 git fetch -q origin main && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
     echo "ny kode på main, bytter til $(git rev-parse --short origin/main)"
     kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
     git reset -q --hard origin/main

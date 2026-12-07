@@ -62,3 +62,6 @@
 {"ts": 1796659491.9, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 6, "n_heli": 0}
 {"ts": 1796661012.3, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 5, "n_heli": 0}
 {"ts": 1796662039.1, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": "42", "error": "HTTP Error 429: Too Many Requests", "fails": 1}
+{"ts": 1796662531.4, "kind": "status", "event": "heartbeat", "polls": 49, "n_ac": 9, "n_heli": 0}
+{"ts": 1796662816.2, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796664046.5, "kind": "status", "event": "heartbeat", "polls": 48, "n_ac": 11, "n_heli": 0}

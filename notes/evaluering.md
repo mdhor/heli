@@ -23,3 +23,4 @@
 - 07.12 07:43: manglende push 07:25 var ufarlig (heartbeat kom 20 s etter push-tidspunktet, ingenting å committe). La likevel til vaktbikkje som restarter polleren hvis den henger i 10 min. Ingen nye landinger.
 - 07.12 08:43: stabil drift (vaktbikkje i bruk fra 07:44), noen enkeltstående SSL-timeouts. Ingen nye landinger.
 - 07.12 09:43: stabil drift, ingen nye landinger.
+- 07.12 10:43: SAVER40 (redning, 0283) landet 09:52, varsel 09:50 (1.5 min). Først sett 9 km unna i 650 fot, altså dekningsgrense i lav høyde, ikke noe å justere. Stabil drift.

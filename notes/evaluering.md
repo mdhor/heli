@@ -21,3 +21,4 @@
 - 07.12 05:43: stabil drift, ingen nye landinger. Jobbskifte ca. 06:25 (neste står i kø).
 - 07.12 06:43: jobbskifte 06:25 gikk som planlagt (selv-kø), ny jobb kjører. Ingen nye landinger.
 - 07.12 07:43: manglende push 07:25 var ufarlig (heartbeat kom 20 s etter push-tidspunktet, ingenting å committe). La likevel til vaktbikkje som restarter polleren hvis den henger i 10 min. Ingen nye landinger.
+- 07.12 08:43: stabil drift (vaktbikkje i bruk fra 07:44), noen enkeltstående SSL-timeouts. Ingen nye landinger.

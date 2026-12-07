@@ -25,3 +25,4 @@
 - 07.12 09:43: stabil drift, ingen nye landinger.
 - 07.12 10:43: SAVER40 (redning, 0283) landet 09:52, varsel 09:50 (1.5 min). Først sett 9 km unna i 650 fot, altså dekningsgrense i lav høyde, ikke noe å justere. Stabil drift.
 - 07.12 11:43: sperre 10:39, automatisk maskinbytte virket (ny jobb 10:51, hull 12 min). Stabil etterpå.
+- 07.12 12:43: hull i logg-push 12:22 var samme ufarlige timing (heartbeat rett etter push). Heartbeat nå hvert 25. min, tidsgrense på git-kall i ci_poll. Ingen nye landinger.

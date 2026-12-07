@@ -79,8 +79,11 @@ def run(cfg: dict, max_runtime_s: float | None = None):
     blocked_since = None
     last_hb = time.time()
     log.write("status", {"event": "start", "dry_run": cfg["dry_run"], "ntfy_configured": bool(cfg.get("ntfy_topic")), "params": prm.__dict__})
+    alive = os.environ.get("HELI_ALIVE_FILE")
     while True:
         loop_t = time.time()
+        if alive:
+            Path(alive).touch()  # vaktbikkja i ci_poll.sh restarter polleren hvis denne blir gammel
         if max_runtime_s and loop_t - started > max_runtime_s:
             log.write("status", {"event": "stop", "reason": "max_runtime"})
             return

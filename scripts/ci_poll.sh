@@ -24,7 +24,8 @@ start() {
   local left=$(( (END - $(date +%s)) / 60 ))
   [ "$left" -lt 1 ] && return 1
   echo "start poller $(git rev-parse --short HEAD), $left min igjen, dry_run=$(python -c 'import json;print(json.load(open("ci-config.json"))["dry_run"])'), ntfy_topic satt=$([ -n "${NTFY_TOPIC:-}" ] && echo ja || echo NEI)"
-  python -m heli.poller --config ci-config.json --max-runtime-min "$left" --log-dir /tmp/data/logs &
+  touch /tmp/heli_alive
+  HELI_ALIVE_FILE=/tmp/heli_alive python -m heli.poller --config ci-config.json --max-runtime-min "$left" --log-dir /tmp/data/logs &
   PID=$!
 }
 push() {
@@ -47,6 +48,12 @@ while [ "$(date +%s)" -lt "$END" ]; do
     if [ "$RC" -ne 0 ]; then
       CRASHES=$((CRASHES + 1)); echo "::error::polleren krasjet (exit $RC), starter på nytt"
     fi
+    start || break
+  fi
+  if kill -0 "$PID" 2>/dev/null && [ $(( $(date +%s) - $(stat -c %Y /tmp/heli_alive) )) -gt 600 ]; then
+    echo "::warning::polleren har hengt i over 10 min, starter på nytt"
+    echo "{\"ts\": $(date +%s), \"kind\": \"status\", \"event\": \"hung_restart\"}" >> "/tmp/data/logs/status-$(date -u +%F).jsonl"
+    kill -9 "$PID" 2>/dev/null; wait "$PID" 2>/dev/null
     start || break
   fi
   if git fetch -q origin main && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then

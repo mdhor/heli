@@ -29,3 +29,4 @@
 - 07.12 13:43: stabil drift, ingen nye landinger.
 - 07.12 14:43: DOC41 landet 13:31, varsel 13:29 (2 min). Først sett 17 km unna 13:26 med kurs ca. 30 grader ved siden av St. Olavs; ±35 grader ville gitt flere falske på all data, så ingen endring.
 - 07.12 15:43: SAVER40 landet 14:57 med 5 min varsel. DOC42 fikk varsel 14:45 (ETA 16 min) men landet på Rosten 15:00: falskt, tredje Rosten-tilfelle totalt (venter til 5 før endring). Sperre 15:11 med auto-bytte 15:22. Svak drift 14:53–15:10 (SSL-timeouts, 38 polls/25 min).
+- 07.12 16:43: ny maskin stabil siden 15:23, ingen nye landinger.

@@ -15,3 +15,4 @@
 - 06.12 23:43: stabil drift, ingen nye landinger. Ingen endring.
 - 07.12 00:43: ny 429-sperre fra ca. 23:55. Automatisk bytte virket ikke fordi den planlagte kjøringen brukte gammel ci_poll.sh (kjøringer sjekker ut koden fra da de ble opprettet). Rettet: ci_poll starter seg selv på nytt ved endring. Byttet maskin manuelt 00:45.
 - 07.12 01:43: ny maskin fungerer (61 polls/30 min), neste jobb står i kø. Ingen endring.
+- 07.12 02:43: varsel 00:56 for DOC41 (landet 00:58, 2 min). Analyse: de fleste innflyginger varer 4-10 min fra avgang. Endret min_approach_s 90->45: samme treff/falske på 31 landinger, snittvarsel 7.8->10.3 min.

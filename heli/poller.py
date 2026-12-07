@@ -115,7 +115,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
         now = time.time()
         polls += 1
         helis = [a for a in acs if is_helicopter(a)]
-        if now - last_hb >= 1800:
+        if now - last_hb >= 1500:  # litt oftere enn logg-push (30 min), så hver push har noe nytt
             log.write("status", {"event": "heartbeat", "polls": polls, "n_ac": len(acs), "n_heli": len(helis)})
             last_hb, polls = now, 0
         snap = []

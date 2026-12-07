@@ -27,3 +27,4 @@
 - 07.12 11:43: sperre 10:39, automatisk maskinbytte virket (ny jobb 10:51, hull 12 min). Stabil etterpå.
 - 07.12 12:43: hull i logg-push 12:22 var samme ufarlige timing (heartbeat rett etter push). Heartbeat nå hvert 25. min, tidsgrense på git-kall i ci_poll. Ingen nye landinger.
 - 07.12 13:43: stabil drift, ingen nye landinger.
+- 07.12 14:43: DOC41 landet 13:31, varsel 13:29 (2 min). Først sett 17 km unna 13:26 med kurs ca. 30 grader ved siden av St. Olavs; ±35 grader ville gitt flere falske på all data, så ingen endring.

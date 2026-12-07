@@ -37,3 +37,4 @@
 - 07.12 21:43: stabil drift, ingen nye landinger.
 - 07.12 22:43: stabil drift (noen SSL-timeouts, 43–51 polls/25 min), ingen nye landinger.
 - 07.12 23:43: stabil drift, ingen nye landinger.
+- 08.12 00:43: planlagt jobbskifte 00:31, ny jobb kjører. Ingen nye landinger.

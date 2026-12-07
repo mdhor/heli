@@ -44,3 +44,9 @@
 {"ts": 1796650553.3, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
 {"ts": 1796650632.5, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 2}
 {"ts": 1796650887.6, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796651609.8, "kind": "status", "event": "heartbeat", "polls": 38, "n_ac": 8, "n_heli": 2}
+{"ts": 1796651772.8, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796652027.9, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796652613.0, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796652673.3, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 2}
+{"ts": 1796652793.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 3}

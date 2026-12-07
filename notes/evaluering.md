@@ -33,3 +33,4 @@
 - 07.12 17:43: stabil drift, ingen nye landinger.
 - 07.12 18:43: stabil drift (én 429 og én SSL-timeout, begge forbigående), ingen nye landinger.
 - 07.12 19:43: sperre 18:38, auto-bytte 18:51 (hull ca. 13 min). Stabil etterpå, ingen nye landinger.
+- 07.12 20:43: backtest utvidet til 19.11–07.12 (51 landinger): 50 varslet, 17 falske, median 4.2 min, 14 % fikk 20+ min. Falske: 7 LN-OTJ til Rosten (3 flyr rett over St. Olavs fra nord, 2+ kommer fra sør), 5 helikoptre fra nordøst som lander ute (pasienthenting), resten redning/forbiflyging. Ingen parameter gir færre falske uten å miste treff, så ingen endring.

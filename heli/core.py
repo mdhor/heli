@@ -99,7 +99,7 @@ class Params:
     window_min: float = 30.0       # varsle når ETA er under dette
     min_gs_kt: float = 50.0        # må være i fart
     max_heading_off: float = 25.0  # grader fra kurs mot St. Olavs
-    min_approach_s: float = 90.0   # avstanden må ha minket så lenge
+    min_approach_s: float = 45.0   # avstanden må ha minket så lenge (90 -> 45 07.12: +2.5 min snittvarsel, like mange falske på 31 landinger)
     min_closing_ratio: float = 0.7  # faktisk avstandsreduksjon / bakkefart
     rosten_margin_km: float = 1.5  # kurslinje som treffer Rosten klart bedre enn St. Olavs
     xt_min_km: float = 2.0         # kurslinjen må passere så nær St. Olavs ...

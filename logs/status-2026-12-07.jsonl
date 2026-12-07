@@ -1,1 +1,3 @@
 {"ts": 1796602513.7, "kind": "status", "event": "heartbeat", "polls": 61, "n_ac": 0, "n_heli": 0}
+{"ts": 1796604350.0, "kind": "status", "event": "heartbeat", "polls": 61, "n_ac": 1, "n_heli": 1}
+{"ts": 1796604388.5, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}

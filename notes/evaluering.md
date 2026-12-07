@@ -14,3 +14,4 @@
 - 06.12 22:43: stabil drift, ingen nye landinger. Ingen endring.
 - 06.12 23:43: stabil drift, ingen nye landinger. Ingen endring.
 - 07.12 00:43: ny 429-sperre fra ca. 23:55. Automatisk bytte virket ikke fordi den planlagte kjøringen brukte gammel ci_poll.sh (kjøringer sjekker ut koden fra da de ble opprettet). Rettet: ci_poll starter seg selv på nytt ved endring. Byttet maskin manuelt 00:45.
+- 07.12 01:43: ny maskin fungerer (61 polls/30 min), neste jobb står i kø. Ingen endring.

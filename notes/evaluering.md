@@ -19,3 +19,4 @@
 - 07.12 03:43: stabil drift, ny parameter tatt i bruk 02:44. Ingen nye landinger.
 - 07.12 04:43: stabil drift, ingen nye landinger.
 - 07.12 05:43: stabil drift, ingen nye landinger. Jobbskifte ca. 06:25 (neste står i kø).
+- 07.12 06:43: jobbskifte 06:25 gikk som planlagt (selv-kø), ny jobb kjører. Ingen nye landinger.

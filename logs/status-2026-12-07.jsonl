@@ -54,3 +54,6 @@
 {"ts": 1796653154.4, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 5}
 {"ts": 1796653334.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 6}
 {"ts": 1796653334.7, "kind": "status", "event": "exit_blocked", "blocked_min": 11.0}
+{"ts": 1796653406.8, "kind": "status", "event": "start", "dry_run": false, "ntfy_configured": true, "params": {"window_min": 30.0, "min_gs_kt": 50.0, "max_heading_off": 25.0, "min_approach_s": 45.0, "min_closing_ratio": 0.7, "rosten_margin_km": 1.5, "xt_min_km": 2.0, "xt_frac": 0.05, "realert_after_s": 3600.0}}
+{"ts": 1796653752.0, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796654926.6, "kind": "status", "event": "heartbeat", "polls": 49, "n_ac": 5, "n_heli": 0}

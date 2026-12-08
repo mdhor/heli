@@ -51,3 +51,4 @@
 - 08.12 11:43: planlagt jobbskifte 11:03 (hull 33 s). 2 enkeltstående SSL-timeouts 10:44/10:49, ufarlig. Ingen landinger.
 - 08.12 12:43: ekte treff DOC15 LN-OUE, varsel 11:44, landet 11:55 (10.5 min). Backtest 52 landinger: 51 treff, 17 falske, median 4.3. Grid: kurs±35/90s gir 15 falske men kortere varsel (3.7), ingen endring. Neste jobb i kø.
 - 08.12 13:43: drift ok. Nytt varsel 13:33 LN-OGQ (AS50) 84 km ut, ETA 26 min, utfall sjekkes neste time. DOC15 dro 12:23 til Rosten.
+- 08.12 14:43: falskt varsel 13:33 LN-OGQ (AS50): fløy rett over St. Olavs i 1700 ft og landet Værnes 14:11. Ikke skillbart ved varseltid, enkelttilfelle, ingen endring.

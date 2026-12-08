@@ -34,3 +34,4 @@
 {"ts": 1796724151.5, "kind": "status", "event": "stop", "reason": "max_runtime"}
 {"ts": 1796724184.7, "kind": "status", "event": "start", "dry_run": false, "ntfy_configured": true, "params": {"window_min": 30.0, "min_gs_kt": 50.0, "max_heading_off": 25.0, "min_approach_s": 45.0, "min_closing_ratio": 0.7, "rosten_margin_km": 1.5, "xt_min_km": 2.0, "xt_frac": 0.05, "realert_after_s": 3600.0}}
 {"ts": 1796725685.1, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 4, "n_heli": 0}
+{"ts": 1796727215.1, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 4, "n_heli": 1}

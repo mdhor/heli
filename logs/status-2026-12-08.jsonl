@@ -87,3 +87,4 @@
 {"ts": 1796756800.2, "kind": "status", "event": "heartbeat", "polls": 45, "n_ac": 2, "n_heli": 0}
 {"ts": 1796758338.4, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 2, "n_heli": 0}
 {"ts": 1796759860.2, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 8, "n_heli": 0}
+{"ts": 1796760549.8, "kind": "status", "event": "stop", "reason": "max_runtime"}

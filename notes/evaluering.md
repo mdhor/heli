@@ -45,3 +45,4 @@
 - 08.12 05:43: sperre 05:10, auto-bytte 05:23 (hull 13 min). Ingen nye landinger.
 - 08.12 06:43: drift ok (jobb fra 05:23, heartbeats 05:48/06:13). Ingen nye landinger eller varsler.
 - 08.12 07:43: drift ok, heartbeats 06:39/07:04. Ingen nye landinger eller varsler.
+- 08.12 08:43: drift ok, heartbeats 07:54/08:19. Ingen nye landinger eller varsler.

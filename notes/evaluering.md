@@ -59,3 +59,4 @@
 - 08.12 19:43: SSL-timeouts fortsetter (7 siste time), hver koster ca. 75 s. Største hull 2-3 min, varsling påvirkes lite. Ingen endring, følger med.
 - 08.12 20:43: drift ok (SSL-timeouts avtar). Startet backtest for 08.11-18.11 (days=11, offset=19), gir ca. 30 dager totalt. Evalueres neste time.
 - 08.12 21:43: backtest utvidet til 08.11-08.12 (30 dager): 77 landinger, 76 treff, 35 falske, median 5.0 min, 14 % fikk 20+ min. Undersøkte avganger fra Rosten rett over St. Olavs: 7 treff mot 6 falske når fartøyet lettet fra Rosten siste 1.5 min, ikke skillbart uten å miste treff. Ingen endring. Øvrige falske: LN-OBD/LN-ONU/SAR mot Værnes eller forbi.
+- 08.12 22:43: drift ok, heartbeats 22:01/22:27, SSL-feilene borte. Ingen nye landinger.

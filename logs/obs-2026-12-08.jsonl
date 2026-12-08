@@ -220,3 +220,4 @@
 {"ts": 1796735645.1, "kind": "obs", "n_ac": 6, "helis": [{"hex": "479143", "f": "LNOGQ", "r": "LN-OGQ", "t": "AS50", "lat": 63.45328, "lon": 10.92497, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}
 {"ts": 1796735675.1, "kind": "obs", "n_ac": 6, "helis": [{"hex": "479143", "f": "LNOGQ", "r": "LN-OGQ", "t": "AS50", "lat": 63.45328, "lon": 10.92498, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}
 {"ts": 1796735705.1, "kind": "obs", "n_ac": 6, "helis": [{"hex": "479143", "f": "LNOGQ", "r": "LN-OGQ", "t": "AS50", "lat": 63.45328, "lon": 10.92498, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}
+{"ts": 1796739397.7, "kind": "obs", "n_ac": 14, "helis": [{"hex": "478528", "f": "LNONU", "r": "LN-ONU", "t": "S92", "lat": 63.04747, "lon": 10.37588, "alt": 2175.0, "gs": 118.6, "trk": 320.13, "d": 41.42}]}

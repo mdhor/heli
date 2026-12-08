@@ -55,3 +55,4 @@
 - 08.12 15:43: 429-sperre 15:17, exit 15:29, ny jobb startet 15:29 (hull ca. 13 min). Ingen nye landinger.
 - 08.12 16:43: DOC42 15:32 falskt (lettet Rosten, fløy over St. Olavs i 700 ft mot vest). 16:23 treff, landet 16:24 (1 min, dukket først opp 6 km ut i lav høyde). Enkelttilfeller, ingen endring.
 - 08.12 17:43: drift ok, 2 enkeltstående SSL-timeouts. Ingen nye landinger.
+- 08.12 18:43: drift ok, men flere SSL-timeouts (6 på en time, hver bare én poll, heartbeat 40-45 av 50 polls). Følger med.

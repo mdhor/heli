@@ -57,3 +57,4 @@
 - 08.12 17:43: drift ok, 2 enkeltstående SSL-timeouts. Ingen nye landinger.
 - 08.12 18:43: drift ok, men flere SSL-timeouts (6 på en time, hver bare én poll, heartbeat 40-45 av 50 polls). Følger med.
 - 08.12 19:43: SSL-timeouts fortsetter (7 siste time), hver koster ca. 75 s. Største hull 2-3 min, varsling påvirkes lite. Ingen endring, følger med.
+- 08.12 20:43: drift ok (SSL-timeouts avtar). Startet backtest for 08.11-18.11 (days=11, offset=19), gir ca. 30 dager totalt. Evalueres neste time.

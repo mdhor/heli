@@ -47,3 +47,4 @@
 - 08.12 07:43: drift ok, heartbeats 06:39/07:04. Ingen nye landinger eller varsler.
 - 08.12 08:43: drift ok, heartbeats 07:54/08:19. Ingen nye landinger eller varsler.
 - 08.12 09:43: drift ok, heartbeats 08:45/09:10. Ingen nye landinger eller varsler.
+- 08.12 10:43: drift ok, heartbeat 10:00. I dag bare LN-ONU sett (nærmest 12.9 km), ingen landinger, ingen varsler.

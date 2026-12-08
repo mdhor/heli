@@ -39,3 +39,4 @@
 - 07.12 23:43: stabil drift, ingen nye landinger.
 - 08.12 00:43: planlagt jobbskifte 00:31, ny jobb kjører. Ingen nye landinger.
 - 08.12 01:43: stabil drift, ingen nye landinger.
+- 08.12 02:43: stabil drift, ingen nye landinger.

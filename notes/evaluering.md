@@ -85,3 +85,4 @@
 - 09.12 18:43: mange SSL-timeouts på kveldstid (adsb.lol travelt?), hver bare én poll, ingen hull over 3 min. Ingen landinger. Ingen endring.
 - 09.12 19:43: planlagt jobbskifte 19:05, SSL-feilene forsvant med ny runner (altså runner-avhengig). Ingen landinger.
 - 09.12 20:43: drift ok. Ingen landinger. Backtest har 30 dager, ingen ny historikk hentet.
+- 09.12 21:43: SSL-timeouts tilbake på ny runner, så det er adsb.lol-siden på kveldstid. Fortsatt bare enkeltpoll. Ingen landinger.

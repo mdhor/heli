@@ -73,3 +73,4 @@
 - 09.12 09:43: drift ok, 2 SSL-timeouts. Ingen nye landinger.
 - 09.12 10:05: Mattias ba om tidligere varsel. Analyse: helikoptre dukker opp median 7 min/25 km før landing. Forvarsel ved avgang fra Rosten laget på grenen forvarsel (66 stk på 31 dager, 44 fulgt av landing, median 58 min). Venter på svar fra Mattias.
 - 09.12 10:43: drift ok. Ingen nye landinger. Forvarsel-grenen venter på Mattias.
+- 09.12 11:43: drift ok, heartbeats 10:41/11:06. Ingen nye landinger.

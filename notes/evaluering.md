@@ -78,3 +78,4 @@
 - 09.12 13:20: Mattias valgte forvarsel. Slått sammen til main (fa13272), check.sh grønn, landingsvarsel uendret.
 - 09.12 13:25: stilletid hverdager 08-16 lagt inn (5871b04), gjelder forvarsel og landingsvarsel. Sjekk ved neste time at poll-jobben har tatt i bruk ny kode.
 - 09.12 13:43: retting: DOC42 landet på St. Olavs 12:18 etter tur over fjorden, så varselet 11:52 telles som treff. Ny kode (forvarsel + stilletid) i bruk fra 13:21, ny poll-jobb kjører.
+- 09.12 14:43: drift ok, noen SSL-timeouts. Ingen nye landinger eller forvarsler.

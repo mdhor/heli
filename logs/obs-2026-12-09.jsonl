@@ -30,3 +30,7 @@
 {"ts": 1796807686.6, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45363, "lon": 10.92495, "alt": null, "gs": 0.0, "trk": 180.0, "d": 27.08}]}
 {"ts": 1796807716.6, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45363, "lon": 10.92495, "alt": null, "gs": 0.0, "trk": 182.81, "d": 27.08}]}
 {"ts": 1796807746.6, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45363, "lon": 10.92497, "alt": null, "gs": 0.0, "trk": 182.81, "d": 27.08}]}
+{"ts": 1796807776.6, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45364, "lon": 10.92495, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}
+{"ts": 1796807806.6, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45363, "lon": 10.92497, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}
+{"ts": 1796807836.6, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45363, "lon": 10.92495, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}
+{"ts": 1796807866.7, "kind": "obs", "n_ac": 3, "helis": [{"hex": "47a1a0", "f": "LNOYI", "r": "LN-OYI", "t": "AS50", "lat": 63.45363, "lon": 10.92495, "alt": null, "gs": 0.0, "trk": null, "d": 27.08}]}

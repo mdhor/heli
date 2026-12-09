@@ -1,6 +1,6 @@
 import unittest
 
-from heli.core import point_from_ac, HELIPAD, OTHER_PADS, Params, Point, Track, assess, bearing_deg, detect_landing, haversine_km
+from heli.core import point_from_ac, HELIPAD, OTHER_PADS, Params, Point, Track, assess, bearing_deg, detect_landing, detect_mission_departure, haversine_km
 from heli.evaluate import replay, score
 
 
@@ -20,7 +20,24 @@ def fly(start, end, kt=120, t0=1_000_000.0, hexid="a1", reg="LN-TST", step=20, l
     return rows
 
 
+def track_of(rows):
+    tr = Track(hex="a1")
+    hits = []
+    for r in rows:
+        h = r["helis"][0]
+        tr.add(Point(t=r["ts"], lat=h["lat"], lon=h["lon"], alt=h["alt"], gs=h["gs"], track=h["trk"]))
+        hits.append(detect_mission_departure(tr))
+    return hits
+
+
 class Core(unittest.TestCase):
+    def test_mission_departure_from_rosten(self):
+        rosten = OTHER_PADS["Rosten (luftambulansebase)"]
+        out = fly(rosten, (63.0, 9.5), land=False)
+        self.assertTrue(any(track_of(out)))
+        # flyging inn mot Rosten er ikke avgang
+        self.assertFalse(any(track_of(fly((63.0, 9.5), rosten, land=False))))
+
     def test_approach_gives_alert_and_landing(self):
         a, l = replay(fly((63.05, 10.2), HELIPAD), Params())
         self.assertEqual(len(l), 1)

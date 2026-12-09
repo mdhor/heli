@@ -83,6 +83,7 @@ class Track:
     alerted_at: float | None = None
     alert_eta_min: float | None = None
     landed_at: float | None = None
+    mission_at: float | None = None
 
     def add(self, p: Point, keep_s: float = 900):
         self.points.append(p)
@@ -168,6 +169,23 @@ def detect_landing(tr: Track, approach_km: float = 3.0) -> bool:
     if not ((p.alt is None or p.alt < 1200) and (p.gs is None or p.gs < 40)):
         return False
     return any(haversine_km((q.lat, q.lon), HELIPAD) > approach_km for q in tr.points[:-1])
+
+
+def detect_mission_departure(tr: Track, base_km: float = 1.0, away_km: float = 3.0) -> bool:
+    """Sant når helikopteret nettopp har lettet fra Rosten-basen og er på vei ut på oppdrag.
+
+    Av 61 slike avganger 08.11-08.12 endte 39 med landing på St. Olavs, median 64 min senere.
+    """
+    base = OTHER_PADS["Rosten (luftambulansebase)"]
+    if len(tr.points) < 2:
+        return False
+    p = tr.last
+    d_now = haversine_km((p.lat, p.lon), base)
+    if d_now < away_km or haversine_km((p.lat, p.lon), HELIPAD) < 1.0:
+        return False
+    if d_now <= haversine_km((tr.points[-2].lat, tr.points[-2].lon), base):
+        return False  # må være på vei bort
+    return any(haversine_km((q.lat, q.lon), base) < base_km for q in tr.points[:-1])
 
 
 def point_from_ac(ac: dict, now: float, max_age_s: float = 60.0) -> Point | None:

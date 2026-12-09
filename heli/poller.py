@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from .core import (HELIPAD, Params, Point, Track, assess, detect_landing, fetch,
+from .core import (HELIPAD, Params, Point, Track, assess, detect_landing, detect_mission_departure, fetch,
                    haversine_km, is_helicopter, point_from_ac)
 
 EXIT_BLOCKED = 3  # adsb.lol har avvist (429) i over blocked_exit_s; ny maskin/IP trengs
@@ -150,6 +150,17 @@ def run(cfg: dict, max_runtime_s: float | None = None):
                                  click=f"https://globe.adsb.lol/?icao={h}")
                         except Exception as e:  # noqa: BLE001
                             log.write("status", {"event": "ntfy_error", "error": str(e)[:300]})
+            if cfg.get("mission_alerts", True) and detect_mission_departure(tr) \
+                    and not (tr.mission_at and now - tr.mission_at < 7200):
+                tr.mission_at = now
+                log.write("mission", {"hex": h, "label": label(tr), "dry_run": cfg["dry_run"]})
+                if not cfg["dry_run"]:
+                    try:
+                        ntfy(cfg, f"{tr.flight or tr.reg or 'Ambulansehelikopter'} har dratt fra Rosten",
+                             "Ute på oppdrag. 2 av 3 slike turer ender på St. Olavs, vanligvis 30-120 min senere.",
+                             prio="default", click=f"https://globe.adsb.lol/?icao={h}")
+                    except Exception as e:  # noqa: BLE001
+                        log.write("status", {"event": "ntfy_error", "error": str(e)[:300]})
             if detect_landing(tr) and not (tr.landed_at and now - tr.landed_at < 1800):
                 tr.landed_at = now
                 log.write("landing", {"hex": h, "label": label(tr), "alerted_at": tr.alerted_at,

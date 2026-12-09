@@ -71,3 +71,4 @@
 - 09.12 07:43: drift ok, heartbeat 07:02. Ingen nye landinger.
 - 09.12 08:43: 429-sperre ca. 07:32, ny jobb 07:45 (hull ca. 13 min). Ingen nye landinger.
 - 09.12 09:43: drift ok, 2 SSL-timeouts. Ingen nye landinger.
+- 09.12 10:05: Mattias ba om tidligere varsel. Analyse: helikoptre dukker opp median 7 min/25 km før landing. Forvarsel ved avgang fra Rosten laget på grenen forvarsel (66 stk på 31 dager, 44 fulgt av landing, median 58 min). Venter på svar fra Mattias.

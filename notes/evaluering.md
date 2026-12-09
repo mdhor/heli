@@ -66,3 +66,4 @@
 - 09.12 02:43: drift ok, neste jobb i kø for planlagt bytte. Ingen nye landinger.
 - 09.12 03:43: planlagt jobbskifte 02:50 (hull 24 s). Ingen nye landinger.
 - 09.12 04:43: drift ok, heartbeats 03:40/04:06. Ingen nye landinger.
+- 09.12 05:43: drift ok, heartbeat 04:56. Ingen nye landinger.

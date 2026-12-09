@@ -82,3 +82,4 @@
 - 09.12 15:43: drift ok. Ingen nye landinger eller forvarsler.
 - 09.12 16:43: drift ok. Ingen nye landinger eller forvarsler.
 - 09.12 17:43: SSL-timeouts igjen på kveldstid (som 08.12), heartbeat 38 av 50 polls. Ingen landinger. Følger med.
+- 09.12 18:43: mange SSL-timeouts på kveldstid (adsb.lol travelt?), hver bare én poll, ingen hull over 3 min. Ingen landinger. Ingen endring.

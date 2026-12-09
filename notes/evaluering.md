@@ -68,3 +68,4 @@
 - 09.12 04:43: drift ok, heartbeats 03:40/04:06. Ingen nye landinger.
 - 09.12 05:43: drift ok, heartbeat 04:56. Ingen nye landinger.
 - 09.12 06:43: drift ok, heartbeats 05:47/06:12. Ingen nye landinger.
+- 09.12 07:43: drift ok, heartbeat 07:02. Ingen nye landinger.

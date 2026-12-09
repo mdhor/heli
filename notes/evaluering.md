@@ -74,3 +74,4 @@
 - 09.12 10:05: Mattias ba om tidligere varsel. Analyse: helikoptre dukker opp median 7 min/25 km før landing. Forvarsel ved avgang fra Rosten laget på grenen forvarsel (66 stk på 31 dager, 44 fulgt av landing, median 58 min). Venter på svar fra Mattias.
 - 09.12 10:43: drift ok. Ingen nye landinger. Forvarsel-grenen venter på Mattias.
 - 09.12 11:43: drift ok, heartbeats 10:41/11:06. Ingen nye landinger.
+- 09.12 12:43: falskt varsel 11:52 DOC42, lettet Rosten og fløy over St. Olavs i 900 ft, sveving over fjorden ca. 12:02 (trolig trening). Samme mønster som 08.12 15:32, ikke skillbart uten å miste treff.

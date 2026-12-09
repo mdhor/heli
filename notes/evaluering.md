@@ -69,3 +69,4 @@
 - 09.12 05:43: drift ok, heartbeat 04:56. Ingen nye landinger.
 - 09.12 06:43: drift ok, heartbeats 05:47/06:12. Ingen nye landinger.
 - 09.12 07:43: drift ok, heartbeat 07:02. Ingen nye landinger.
+- 09.12 08:43: 429-sperre ca. 07:32, ny jobb 07:45 (hull ca. 13 min). Ingen nye landinger.

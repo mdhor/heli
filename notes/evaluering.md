@@ -88,3 +88,4 @@
 - 09.12 21:43: SSL-timeouts tilbake på ny runner, så det er adsb.lol-siden på kveldstid. Fortsatt bare enkeltpoll. Ingen landinger.
 - 09.12 22:43: drift ok. Ingen landinger.
 - 09.12 23:43: drift ok. Ingen landinger.
+- 10.12 00:43: drift ok. Ingen landinger.

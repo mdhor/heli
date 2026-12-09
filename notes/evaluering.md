@@ -77,3 +77,4 @@
 - 09.12 12:43: falskt varsel 11:52 DOC42, lettet Rosten og fløy over St. Olavs i 900 ft, sveving over fjorden ca. 12:02 (trolig trening). Samme mønster som 08.12 15:32, ikke skillbart uten å miste treff.
 - 09.12 13:20: Mattias valgte forvarsel. Slått sammen til main (fa13272), check.sh grønn, landingsvarsel uendret.
 - 09.12 13:25: stilletid hverdager 08-16 lagt inn (5871b04), gjelder forvarsel og landingsvarsel. Sjekk ved neste time at poll-jobben har tatt i bruk ny kode.
+- 09.12 13:43: retting: DOC42 landet på St. Olavs 12:18 etter tur over fjorden, så varselet 11:52 telles som treff. Ny kode (forvarsel + stilletid) i bruk fra 13:21, ny poll-jobb kjører.

@@ -112,3 +112,6 @@
 {"ts": 1796848475.7, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 2}
 {"ts": 1796848601.7, "kind": "status", "event": "heartbeat", "polls": 33, "n_ac": 5, "n_heli": 0}
 {"ts": 1796850126.1, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 4, "n_heli": 0}
+{"ts": 1796850890.8, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796851626.0, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796851686.5, "kind": "status", "event": "heartbeat", "polls": 47, "n_ac": 4, "n_heli": 0}

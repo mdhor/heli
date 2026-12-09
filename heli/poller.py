@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .core import (HELIPAD, Params, Point, Track, assess, detect_landing, detect_mission_departure, fetch,
                    haversine_km, is_helicopter, point_from_ac)
@@ -62,6 +63,18 @@ def ntfy(cfg: dict, title: str, msg: str, prio: str = "high", click: str | None 
     req = urllib.request.Request(cfg["ntfy_server"].rstrip("/"), data=json.dumps(body).encode("utf-8"),
                                  headers={"Content-Type": "application/json"}, method="POST")
     urllib.request.urlopen(req, timeout=15).read()
+
+
+def is_quiet(cfg: dict, now: float) -> bool:
+    """Stilletid, f.eks. {"days": [0,1,2,3,4], "start": "08:00", "end": "16:00"} (0 = mandag, lokal tid)."""
+    q = cfg.get("quiet")
+    if not q:
+        return False
+    t = dt.datetime.fromtimestamp(now, ZoneInfo("Europe/Oslo"))
+    if t.weekday() not in q.get("days", range(7)):
+        return False
+    hm = t.strftime("%H:%M")
+    return q["start"] <= hm < q["end"]
 
 
 def label(tr: Track) -> str:
@@ -142,8 +155,9 @@ def run(cfg: dict, max_runtime_s: float | None = None):
                     tr.alerted_at, tr.alert_eta_min = now, res["eta_min"]
                     eta_clock = dt.datetime.fromtimestamp(now + res["eta_min"] * 60).strftime("%H:%M")
                     rec = {"hex": h, "label": label(tr), **{k: round(v, 2) for k, v in res.items() if isinstance(v, float)}}
-                    log.write("alert", {**rec, "dry_run": cfg["dry_run"]})
-                    if not cfg["dry_run"]:
+                    quiet = is_quiet(cfg, now)
+                    log.write("alert", {**rec, "dry_run": cfg["dry_run"], "quiet": quiet})
+                    if not cfg["dry_run"] and not quiet:
                         try:
                             ntfy(cfg, f"Helikopter mot St. Olavs ca. kl. {eta_clock}",
                                  f"{label(tr)} er {res['dist_km']:.0f} km unna, ca. {res['eta_min']:.0f} min til landing.",
@@ -153,8 +167,9 @@ def run(cfg: dict, max_runtime_s: float | None = None):
             if cfg.get("mission_alerts", True) and detect_mission_departure(tr) \
                     and not (tr.mission_at and now - tr.mission_at < 7200):
                 tr.mission_at = now
-                log.write("mission", {"hex": h, "label": label(tr), "dry_run": cfg["dry_run"]})
-                if not cfg["dry_run"]:
+                quiet = is_quiet(cfg, now)
+                log.write("mission", {"hex": h, "label": label(tr), "dry_run": cfg["dry_run"], "quiet": quiet})
+                if not cfg["dry_run"] and not quiet:
                     try:
                         ntfy(cfg, f"{tr.flight or tr.reg or 'Ambulansehelikopter'} har dratt fra Rosten",
                              "Ute på oppdrag. 2 av 3 slike turer ender på St. Olavs, vanligvis 30-120 min senere.",

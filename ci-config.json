@@ -2,5 +2,10 @@
   "dry_run": false,
   "interval_s": 30,
   "radius_nm": 70,
-  "params": {}
+  "params": {},
+  "quiet": {
+    "days": [0, 1, 2, 3, 4],
+    "start": "08:00",
+    "end": "16:00"
+  }
 }

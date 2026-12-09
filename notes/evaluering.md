@@ -80,3 +80,4 @@
 - 09.12 13:43: retting: DOC42 landet på St. Olavs 12:18 etter tur over fjorden, så varselet 11:52 telles som treff. Ny kode (forvarsel + stilletid) i bruk fra 13:21, ny poll-jobb kjører.
 - 09.12 14:43: drift ok, noen SSL-timeouts. Ingen nye landinger eller forvarsler.
 - 09.12 15:43: drift ok. Ingen nye landinger eller forvarsler.
+- 09.12 16:43: drift ok. Ingen nye landinger eller forvarsler.

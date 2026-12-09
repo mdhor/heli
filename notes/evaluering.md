@@ -81,3 +81,4 @@
 - 09.12 14:43: drift ok, noen SSL-timeouts. Ingen nye landinger eller forvarsler.
 - 09.12 15:43: drift ok. Ingen nye landinger eller forvarsler.
 - 09.12 16:43: drift ok. Ingen nye landinger eller forvarsler.
+- 09.12 17:43: SSL-timeouts igjen på kveldstid (som 08.12), heartbeat 38 av 50 polls. Ingen landinger. Følger med.

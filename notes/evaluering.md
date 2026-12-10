@@ -89,3 +89,4 @@
 - 09.12 22:43: drift ok. Ingen landinger.
 - 09.12 23:43: drift ok. Ingen landinger.
 - 10.12 00:43: drift ok. Ingen landinger.
+- 10.12 01:43: planlagt jobbskifte 00:45 (hull 47 s). Ingen helikoptre sett siden midnatt UTC.

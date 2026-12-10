@@ -105,3 +105,4 @@
 - 10.12 14:43: drift ok. Fortsatt ingen helikoptre i dag.
 - 10.12 15:43: drift ok, noen SSL-timeouts. Fortsatt ingen helikoptre i dag.
 - 10.12 16:43: SSL-timeouts tredje kveld på rad, tre på rad ga 5 min hull 16:20-16:28. Endret: de 3 første nettverksfeilene prøves igjen etter 30 s i stedet for dobling (9a3a217, test lagt til, check.sh grønn, backtest uendret 78/35).
+- 10.12 17:45: ny backoff i bruk fra 16:44; feil nr. 2 kommer nå 45 s etter nr. 1 (før 75 s+). Ingen helikoptre i dag.

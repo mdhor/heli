@@ -93,3 +93,4 @@
 - 10.12 02:43: drift ok. Ingen helikoptre sett i natt.
 - 10.12 03:43: drift ok. Ingen helikoptre sett.
 - 10.12 04:43: drift ok. Ingen helikoptre sett.
+- 10.12 05:43: drift ok. Ingen helikoptre sett.

@@ -51,3 +51,9 @@
 {"ts": 1796917488.7, "kind": "status", "event": "start", "dry_run": false, "ntfy_configured": true, "params": {"window_min": 30.0, "min_gs_kt": 50.0, "max_heading_off": 25.0, "min_approach_s": 45.0, "min_closing_ratio": 0.7, "rosten_margin_km": 1.5, "xt_min_km": 2.0, "xt_frac": 0.05, "realert_after_s": 3600.0}}
 {"ts": 1796918793.8, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
 {"ts": 1796918898.9, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796918989.2, "kind": "status", "event": "heartbeat", "polls": 48, "n_ac": 6, "n_heli": 0}
+{"ts": 1796920114.0, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796920159.2, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 2}
+{"ts": 1796920354.3, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1796920399.4, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 2}
+{"ts": 1796920489.7, "kind": "status", "event": "heartbeat", "polls": 44, "n_ac": 9, "n_heli": 0}

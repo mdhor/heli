@@ -65,6 +65,14 @@ def ntfy(cfg: dict, title: str, msg: str, prio: str = "high", click: str | None 
     urllib.request.urlopen(req, timeout=15).read()
 
 
+def error_backoff_s(fails: int, interval_s: float) -> float:
+    """Ventetid etter nettverksfeil (ikke 429). adsb.lol gir korte TLS-timeouts på kveldstid som går over
+    ved neste forsøk, så de første 3 feilene prøver vi igjen etter vanlig intervall; deretter dobling."""
+    if fails <= 3:
+        return interval_s
+    return min(300.0, interval_s * 2 ** min(fails - 3, 4))
+
+
 def is_quiet(cfg: dict, now: float) -> bool:
     """Stilletid, f.eks. {"days": [0,1,2,3,4], "start": "08:00", "end": "16:00"} (0 = mandag, lokal tid)."""
     q = cfg.get("quiet")
@@ -123,7 +131,7 @@ def run(cfg: dict, max_runtime_s: float | None = None):
             fails += 1
             log.write("status", {"event": "fetch_error", "error": f"{type(e).__name__}: {e}"[:300], "fails": fails})
             print(f"fetch_error: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
-            time.sleep(min(300, cfg["interval_s"] * (2 ** min(fails, 4))))
+            time.sleep(error_backoff_s(fails, cfg["interval_s"]))
             continue
         now = time.time()
         polls += 1

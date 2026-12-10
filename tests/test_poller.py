@@ -44,3 +44,11 @@ class Quiet(unittest.TestCase):
         self.assertFalse(is_quiet(cfg, ts(2026, 12, 9, 7, 59)))
         self.assertFalse(is_quiet(cfg, ts(2026, 12, 12, 12, 0)))  # lørdag
         self.assertFalse(is_quiet({}, ts(2026, 12, 9, 12, 0)))
+
+
+class Backoff(unittest.TestCase):
+    def test_transient_errors_retry_at_normal_interval(self):
+        from heli.poller import error_backoff_s
+        self.assertEqual([error_backoff_s(f, 30) for f in (1, 2, 3)], [30, 30, 30])
+        self.assertEqual(error_backoff_s(4, 30), 60)
+        self.assertEqual(error_backoff_s(20, 30), 300)

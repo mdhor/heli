@@ -98,3 +98,4 @@
 - 10.12 07:43: drift ok. Ingen helikoptre sett.
 - 10.12 08:43: drift ok (7 fly i området, 0 helikoptre). Ingen helikoptre sett siden midnatt.
 - 10.12 09:43: drift ok, flytrafikk på normalt nivå (2-8 fly). Ingen helikoptre sett i dag.
+- 10.12 10:43: drift ok. Ingen helikoptre sett i dag.

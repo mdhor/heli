@@ -108,3 +108,4 @@
 - 10.12 17:45: ny backoff i bruk fra 16:44; feil nr. 2 kommer nå 45 s etter nr. 1 (før 75 s+). Ingen helikoptre i dag.
 - 10.12 18:45: treff SAVER40, varsel 16:40, landet 16:42 (1.5 min, dukket opp nær). Drift ok, SSL-timeouts gir nå bare korte hull.
 - 10.12 19:45: drift ok, SSL-timeouts med korte hull. Ingen nye landinger.
+- 10.12 20:45: drift ok. Ingen nye landinger. Backtest har 30 dager, ingen ny historikk.

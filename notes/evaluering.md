@@ -102,3 +102,4 @@
 - 10.12 11:43: drift ok. Ingen helikoptre sett i dag.
 - 10.12 12:43: planlagt jobbskifte 12:07 (hull ca. 1 min). Ingen helikoptre sett i dag.
 - 10.12 13:43: drift ok. Ingen helikoptre i dag; bekreftet direkte mot adsb.lol (36 fly innen 200 nm, ingen helikoptre), så det er en rolig dag og ingen feil.
+- 10.12 14:43: drift ok. Fortsatt ingen helikoptre i dag.

@@ -3,3 +3,5 @@
 {"ts": 1796864444.0, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}
 {"ts": 1796865973.3, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 0, "n_heli": 0}
 {"ts": 1796867503.3, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 0, "n_heli": 0}
+{"ts": 1796869003.3, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}
+{"ts": 1796870503.3, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}

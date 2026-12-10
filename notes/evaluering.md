@@ -111,3 +111,4 @@
 - 10.12 20:45: drift ok. Ingen nye landinger. Backtest har 30 dager, ingen ny historikk.
 - 10.12 21:45: drift ok. Ingen nye landinger.
 - 10.12 22:45: drift ok. Ingen nye landinger.
+- 10.12 23:45: planlagt jobbskifte 23:27, drift ok. Ingen nye landinger.

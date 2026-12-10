@@ -104,3 +104,4 @@
 - 10.12 13:43: drift ok. Ingen helikoptre i dag; bekreftet direkte mot adsb.lol (36 fly innen 200 nm, ingen helikoptre), så det er en rolig dag og ingen feil.
 - 10.12 14:43: drift ok. Fortsatt ingen helikoptre i dag.
 - 10.12 15:43: drift ok, noen SSL-timeouts. Fortsatt ingen helikoptre i dag.
+- 10.12 16:43: SSL-timeouts tredje kveld på rad, tre på rad ga 5 min hull 16:20-16:28. Endret: de 3 første nettverksfeilene prøves igjen etter 30 s i stedet for dobling (9a3a217, test lagt til, check.sh grønn, backtest uendret 78/35).

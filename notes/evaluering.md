@@ -110,3 +110,4 @@
 - 10.12 19:45: drift ok, SSL-timeouts med korte hull. Ingen nye landinger.
 - 10.12 20:45: drift ok. Ingen nye landinger. Backtest har 30 dager, ingen ny historikk.
 - 10.12 21:45: drift ok. Ingen nye landinger.
+- 10.12 22:45: drift ok. Ingen nye landinger.

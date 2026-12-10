@@ -95,3 +95,4 @@
 - 10.12 04:43: drift ok. Ingen helikoptre sett.
 - 10.12 05:43: drift ok. Ingen helikoptre sett.
 - 10.12 06:43: planlagt jobbskifte ca. 06:25, drift ok. Ingen helikoptre sett siden midnatt.
+- 10.12 07:43: drift ok. Ingen helikoptre sett.

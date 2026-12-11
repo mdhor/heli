@@ -121,3 +121,4 @@
 - 11.12 06:45: drift ok. Ingen nye landinger.
 - 11.12 07:45: drift ok. Ingen nye landinger.
 - 11.12 08:45: drift ok. Ingen nye landinger.
+- 11.12 09:45: drift ok. Ingen nye landinger.

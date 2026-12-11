@@ -124,3 +124,4 @@
 - 11.12 09:45: drift ok. Ingen nye landinger.
 - 11.12 10:45: drift ok, neste jobb i kø. LN-ONU og LN-OYI forbi ca. 20 km unna, ingen landinger.
 - 11.12 11:45: planlagt jobbskifte 10:48 (hull 30 s). Ingen landinger.
+- 11.12 12:45: første forvarsel 10:43 (DOC42 fra Rosten rett til St. Olavs), landingsvarsel 10:43, landet 10:45. Begge dempet av stilletid som planlagt (quiet=true).

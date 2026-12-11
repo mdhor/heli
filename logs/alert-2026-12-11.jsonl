@@ -1,3 +1,4 @@
 {"ts": 1796982239.3, "kind": "alert", "hex": "478eae", "label": "DOC42 / LN-OTJ / EC45", "eta_min": 2.29, "dist_km": 2.47, "off": 7.49, "closing_kmh": 186.67, "xt_km": 0.32, "dry_run": false, "quiet": true}
 {"ts": 1796989649.0, "kind": "alert", "hex": "478131", "label": "SAVER40 / 0283 / EH10", "eta_min": 3.29, "dist_km": 4.02, "off": 5.07, "closing_kmh": 134.97, "xt_km": 0.36, "dry_run": false, "quiet": true}
 {"ts": 1796994149.0, "kind": "alert", "hex": "478131", "label": "SAVER40 / 0283 / EH10", "eta_min": 6.94, "dist_km": 22.85, "off": 1.55, "closing_kmh": 252.16, "xt_km": 0.62, "dry_run": false, "quiet": true}
+{"ts": 1797003239.9, "kind": "alert", "hex": "478eae", "label": "DOC42 / LN-OTJ / EC45", "eta_min": 25.34, "dist_km": 86.12, "off": 2.24, "closing_kmh": 216.79, "xt_km": 3.36, "dry_run": false, "quiet": false}

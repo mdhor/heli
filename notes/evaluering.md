@@ -130,3 +130,4 @@
 - 11.12 15:45: drift ok. SAVER40 varslet 14:02, landet 14:08 (treff, 6 min, dempet av stilletid). 1 enkeltstående SSL-timeout. Ingen endring.
 - 11.12 16:45: drift ok (ny jobb 16:18). Kveldens SSL-timeouts er tilbake, men enkeltstående (maks 2 på rad), backoff håndterer dem. Ingen nye varsler.
 - 11.12 17:45: drift ok, enkeltstående SSL-timeouts. Ingen nye varsler.
+- 11.12 18:45: falskt varsel 16:34 DOC42 (sendt, ikke stilletid): varslet 86 km sør med ETA 25 min, landet på Rosten 16:59. Kjent Rosten-tvetydighet, ikke skillbar så langt ute. check.sh OK: 82 landinger, 81 treff, 37 falske. Ingen endring.

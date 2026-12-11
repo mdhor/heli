@@ -133,3 +133,4 @@
 - 11.12 18:45: falskt varsel 16:34 DOC42 (sendt, ikke stilletid): varslet 86 km sør med ETA 25 min, landet på Rosten 16:59. Kjent Rosten-tvetydighet, ikke skillbar så langt ute. check.sh OK: 82 landinger, 81 treff, 37 falske. Ingen endring.
 - 11.12 19:45: drift ok, ingen nye varsler.
 - 11.12 20:45: drift ok, ingen feil eller nye varsler. Historikk har allerede 30+ dager, ingen ny backtest-kjøring.
+- 11.12 21:45: drift ok, spredte SSL-timeouts som vanlig om kvelden. Ingen nye varsler.

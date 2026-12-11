@@ -135,3 +135,4 @@
 - 11.12 20:45: drift ok, ingen feil eller nye varsler. Historikk har allerede 30+ dager, ingen ny backtest-kjøring.
 - 11.12 21:45: drift ok, spredte SSL-timeouts som vanlig om kvelden. Ingen nye varsler.
 - 11.12 22:45: drift ok, planlagt bytte 22:07 (20 s hull), start dry_run=False ntfy=True. Maks 3 SSL-timeouts på rad. Ingen nye varsler.
+- 11.12 23:45: drift ok, ingen nye varsler.

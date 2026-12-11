@@ -127,3 +127,4 @@
 - 11.12 12:45: første forvarsel 10:43 (DOC42 fra Rosten rett til St. Olavs), landingsvarsel 10:43, landet 10:45. Begge dempet av stilletid som planlagt (quiet=true).
 - 11.12 13:45: nytt forvarsel 11:45 DOC42 fra Rosten (dempet, stilletid). Utfall følges. Drift ok.
 - 11.12 14:45: falskt varsel 12:47 SAVER40 (dempet): sirklet over byen i 2000 ft og svevde 1.7 km unna, landet ikke. Enkelttilfelle. Forvarsel 11:45 DOC42 ga ingen landing ennå.
+- 11.12 15:45: drift ok. SAVER40 varslet 14:02, landet 14:08 (treff, 6 min, dempet av stilletid). 1 enkeltstående SSL-timeout. Ingen endring.

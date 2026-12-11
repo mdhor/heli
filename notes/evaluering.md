@@ -119,3 +119,4 @@
 - 11.12 04:45: drift ok. Ingen nye landinger.
 - 11.12 05:45: planlagt jobbskifte 05:07 (hull 49 s). Ingen nye landinger.
 - 11.12 06:45: drift ok. Ingen nye landinger.
+- 11.12 07:45: drift ok. Ingen nye landinger.

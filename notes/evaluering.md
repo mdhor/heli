@@ -122,3 +122,4 @@
 - 11.12 07:45: drift ok. Ingen nye landinger.
 - 11.12 08:45: drift ok. Ingen nye landinger.
 - 11.12 09:45: drift ok. Ingen nye landinger.
+- 11.12 10:45: drift ok, neste jobb i kø. LN-ONU og LN-OYI forbi ca. 20 km unna, ingen landinger.

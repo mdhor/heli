@@ -145,3 +145,4 @@
 - 12.12 06:45: drift ok, ingen feil eller varsler.
 - 12.12 07:45: drift ok, ingen feil eller varsler.
 - 12.12 08:45: drift ok, ingen feil eller varsler.
+- 12.12 09:45: drift ok, planlagt bytte 09:26. Ingen varsler.

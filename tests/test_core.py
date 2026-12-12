@@ -71,6 +71,15 @@ class Core(unittest.TestCase):
         a, _ = replay(rows, Params())
         self.assertEqual(a, [])
 
+    def test_frosta_landing_rejected(self):
+        # LN-ONU flyr inn fra nordøst og lander på Frosta, rett på linja mot St. Olavs
+        rows = fly((63.69, 10.91), OTHER_PADS["Frosta nord (landingsplass)"], land=False)
+        a, _ = replay(rows, Params())
+        self.assertEqual(a, [])
+        # samme retning, men rett til St. Olavs, gir fortsatt varsel
+        a, l = replay(fly((63.69, 10.91), HELIPAD), Params())
+        self.assertEqual(len(a), 1)
+
     def test_stale_position_ignored(self):
         ac = {"lat": 63.42, "lon": 10.39, "alt_baro": "ground", "gs": 0, "seen_pos": 600}
         self.assertIsNone(point_from_ac(ac, 1000.0))

@@ -13,6 +13,8 @@ HELIPAD = (63.4199, 10.3856)
 OTHER_PADS = {
     "Rosten (luftambulansebase)": (63.3681, 10.3739),
     "Værnes": (63.4578, 10.9240),
+    "Frosta (helikopterbase)": (63.5974, 10.7549),
+    "Frosta nord (landingsplass)": (63.6133, 10.7605),
 }
 
 HELI_TYPES = {
@@ -119,6 +121,13 @@ def cross_track_km(p: Point, target) -> float:
     return abs(d * math.sin(off))
 
 
+def heading_for_pad_ahead(p: Point, pad, dist_target: float,
+                          max_xt_km: float = 1.0, max_pad_km: float = 10.0) -> bool:
+    """Sant når en annen landingsplass ligger nær kurslinjen og nærmere enn St. Olavs."""
+    d_pad = haversine_km((p.lat, p.lon), pad)
+    return d_pad < max_pad_km and d_pad < dist_target and cross_track_km(p, pad) < max_xt_km
+
+
 def assess(tr: Track, now: float, prm: Params) -> dict | None:
     """Returnerer en prediksjon hvis helikopteret ser ut til å være på vei inn mot St. Olavs."""
     p = tr.last
@@ -149,6 +158,10 @@ def assess(tr: Track, now: float, prm: Params) -> dict | None:
         return None
     xt_rosten = cross_track_km(p, OTHER_PADS["Rosten (luftambulansebase)"])
     if dist < 40 and xt_rosten + prm.rosten_margin_km < xt_target:
+        return None
+    # Avvis hvis Frosta-basen ligger rett foran oss (lander der, ikke på St. Olavs)
+    if any(heading_for_pad_ahead(p, OTHER_PADS[k], dist)
+           for k in ("Frosta (helikopterbase)", "Frosta nord (landingsplass)")):
         return None
     eta_min = dist / closing_kmh * 60 + 1.5  # + innflyging/landing
     if eta_min > prm.window_min:

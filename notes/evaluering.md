@@ -154,3 +154,4 @@
 - 12.12 15:45: drift ok, planlagt bytte 15:06. Ingen nye varsler.
 - 12.12 16:45: to nye treff: DOC41 15:53 (3.5 min før landing) og DOC42 16:25 (8.7 min). Kveldens SSL-timeouts enkeltstående. Ingen endring.
 - 12.12 17:45: drift ok, ingen nye varsler.
+- 12.12 18:45: drift ok, kvelds-SSL-timeouts (maks 3 på rad). Ingen nye varsler.

@@ -137,3 +137,4 @@
 - 11.12 22:45: drift ok, planlagt bytte 22:07 (20 s hull), start dry_run=False ntfy=True. Maks 3 SSL-timeouts på rad. Ingen nye varsler.
 - 11.12 23:45: drift ok, ingen nye varsler.
 - 12.12 00:45: drift ok, ingen feil eller nye varsler.
+- 12.12 01:45: drift ok. Fire enkeltstående 429 mellom 00:55 og 01:02 som gikk over av seg selv. Ingen varsler.

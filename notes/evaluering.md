@@ -147,3 +147,4 @@
 - 12.12 08:45: drift ok, ingen feil eller varsler.
 - 12.12 09:45: drift ok, planlagt bytte 09:26. Ingen varsler.
 - 12.12 10:45: drift ok, ny jobb startet med dry_run=false og ntfy på. SAVER40 varslet ca. 10:08 (lørdag, sendt), landet 6.5 min senere: treff.
+- 12.12 11:45: drift ok, ingen nye varsler.

@@ -150,3 +150,4 @@
 - 12.12 11:45: drift ok, ingen nye varsler.
 - 12.12 12:45: drift ok, ingen nye varsler.
 - 12.12 13:45: falskt varsel 12:43 LN-ONU (S92) som landet på Frosta. LN-ONU sto for 8 av 38 falske på 32 dager, 0 treff. Rettet (9881eb6): avvis når en Frosta-landingsplass ligger under 10 km foran og under 1 km fra kurslinja. Backtest: treff 82/83 uendret, falske 38 -> 35. Ny enhetstest.
+- 12.12 14:45: poll-jobben startet på ny kode 13:48 (Frosta-filteret), dry_run=false og ntfy på. Ingen nye varsler.

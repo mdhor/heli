@@ -163,3 +163,4 @@
 - 13.12 00:45: drift ok, ingen feil eller nye varsler.
 - 13.12 01:45: treff: SAVER40 varslet 00:35, landet 00:45 (10.5 min). Drift ok.
 - 13.12 02:45: drift ok, planlagt bytte 02:26. Ingen nye varsler.
+- 13.12 03:45: drift ok, ny jobb startet 02:27 med dry_run=false og ntfy på. Ingen nye varsler.

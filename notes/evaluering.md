@@ -169,3 +169,4 @@
 - 13.12 06:45: drift ok, ingen feil eller nye varsler.
 - 13.12 07:45: drift ok, ingen feil eller nye varsler.
 - 13.12 08:45: drift ok, planlagt bytte 08:07 (24 s hull), start dry_run=False ntfy=True. Ingen nye varsler.
+- 13.12 09:30: uka over. Siste check.sh OK: 86 landinger, 85 treff, 35 falske (30 dager). Live 06.12 13:00 til nå: 15 landinger, alle varslet (median 3.5 min), 6 falske av 21 varsler. Timesvis evaluering avsluttet.

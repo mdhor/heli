@@ -167,3 +167,4 @@
 - 13.12 04:45: drift ok, ingen feil eller nye varsler.
 - 13.12 05:45: drift ok, ingen feil eller nye varsler.
 - 13.12 06:45: drift ok, ingen feil eller nye varsler.
+- 13.12 07:45: drift ok, ingen feil eller nye varsler.

@@ -168,3 +168,4 @@
 - 13.12 05:45: drift ok, ingen feil eller nye varsler.
 - 13.12 06:45: drift ok, ingen feil eller nye varsler.
 - 13.12 07:45: drift ok, ingen feil eller nye varsler.
+- 13.12 08:45: drift ok, planlagt bytte 08:07 (24 s hull), start dry_run=False ntfy=True. Ingen nye varsler.

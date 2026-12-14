@@ -365,3 +365,12 @@
 {"ts": 1797265023.6, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75498, "alt": null, "gs": 0.0, "trk": 0.0, "d": 26.92}]}
 {"ts": 1797265098.6, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59733, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}
 {"ts": 1797265128.5, "kind": "obs", "n_ac": 8, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59733, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}
+{"ts": 1797267326.6, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59729, "lon": 10.75496, "alt": 625.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267356.6, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": 625.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267402.8, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": 625.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267416.6, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75488, "alt": 625.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267446.7, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75488, "alt": 625.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267476.5, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59735, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267506.6, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59735, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797267557.5, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}
+{"ts": 1797267573.5, "kind": "obs", "n_ac": 7, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}

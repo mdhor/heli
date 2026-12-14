@@ -352,3 +352,16 @@
 {"ts": 1797261377.9, "kind": "obs", "n_ac": 11, "helis": [{"hex": "478eae", "f": "DOC42", "r": "LN-OTJ", "t": "EC45", "lat": 63.36818, "lon": 10.3741, "alt": null, "gs": 1.9, "trk": 104.04, "d": 5.78}]}
 {"ts": 1797261407.5, "kind": "obs", "n_ac": 11, "helis": [{"hex": "478eae", "f": "DOC42", "r": "LN-OTJ", "t": "EC45", "lat": 63.36819, "lon": 10.37411, "alt": null, "gs": 0.3, "trk": 104.04, "d": 5.78}]}
 {"ts": 1797261437.6, "kind": "obs", "n_ac": 10, "helis": [{"hex": "478eae", "f": "DOC42", "r": "LN-OTJ", "t": "EC45", "lat": 63.36818, "lon": 10.37409, "alt": null, "gs": 0.0, "trk": 115.31, "d": 5.78}]}
+{"ts": 1797264542.7, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59732, "lon": 10.75493, "alt": null, "gs": null, "trk": null, "d": 26.92}]}
+{"ts": 1797264569.0, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}
+{"ts": 1797264592.2, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59729, "lon": 10.75496, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264621.6, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75498, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264698.9, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264726.9, "kind": "obs", "n_ac": 10, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75498, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264813.2, "kind": "obs", "n_ac": 10, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75498, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264843.4, "kind": "obs", "n_ac": 10, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75496, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264918.3, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75488, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797264948.2, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59729, "lon": 10.75496, "alt": 600.0, "gs": 0.7, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797265023.6, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59734, "lon": 10.75498, "alt": null, "gs": 0.0, "trk": 0.0, "d": 26.92}]}
+{"ts": 1797265098.6, "kind": "obs", "n_ac": 9, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59733, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}
+{"ts": 1797265128.5, "kind": "obs", "n_ac": 8, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59733, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}

@@ -88,3 +88,4 @@
 {"ts": 1797341923.9, "kind": "obs", "n_ac": 5, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59735, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.93}]}
 {"ts": 1797341953.9, "kind": "obs", "n_ac": 5, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59735, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.93}]}
 {"ts": 1797341983.9, "kind": "obs", "n_ac": 5, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59735, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}
+{"ts": 1797342013.9, "kind": "obs", "n_ac": 5, "helis": [{"hex": "4783c8", "f": "LNOGH", "r": "LN-OGH", "t": "AS50", "lat": 63.59735, "lon": 10.75496, "alt": null, "gs": 0.0, "trk": null, "d": 26.92}]}

@@ -64,3 +64,13 @@
 {"ts": 1797591803.2, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 2}
 {"ts": 1797591878.3, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
 {"ts": 1797592107.6, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1797592947.9, "kind": "status", "event": "heartbeat", "polls": 43, "n_ac": 3, "n_heli": 0}
+{"ts": 1797593214.0, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1797593259.1, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 2}
+{"ts": 1797593311.4, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 3}
+{"ts": 1797593817.7, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1797594072.8, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1797594240.0, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1797594412.3, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}
+{"ts": 1797594457.9, "kind": "status", "event": "heartbeat", "polls": 38, "n_ac": 7, "n_heli": 0}
+{"ts": 1797594607.4, "kind": "status", "event": "fetch_error", "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "fails": 1}

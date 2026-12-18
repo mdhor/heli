@@ -1,2 +1,3 @@
 {"ts": 1797588391.9, "kind": "alert", "hex": "478131", "label": "SAVER40 / 0283 / EH10", "eta_min": 2.55, "dist_km": 2.66, "off": 18.55, "closing_kmh": 151.79, "xt_km": 0.85, "dry_run": false, "quiet": true}
 {"ts": 1797601564.6, "kind": "alert", "hex": "478eae", "label": "DOC42 / LN-OTJ / EC45", "eta_min": 1.63, "dist_km": 0.28, "off": 4.15, "closing_kmh": 127.53, "xt_km": 0.02, "dry_run": false, "quiet": true}
+{"ts": 1797623348.9, "kind": "alert", "hex": "478eae", "label": "DOC42 / LN-OTJ / EC45", "eta_min": 5.58, "dist_km": 13.9, "off": 0.26, "closing_kmh": 204.24, "xt_km": 0.06, "dry_run": false, "quiet": false}

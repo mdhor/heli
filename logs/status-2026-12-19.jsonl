@@ -54,3 +54,5 @@
 {"ts": 1797695039.7, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 1, "n_heli": 0}
 {"ts": 1797696539.7, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 3, "n_heli": 0}
 {"ts": 1797698069.7, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 3, "n_heli": 0}
+{"ts": 1797699569.7, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 2, "n_heli": 0}
+{"ts": 1797700289.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": "31", "error": "HTTP Error 429: Too Many Requests", "fails": 1}

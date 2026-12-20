@@ -13,3 +13,5 @@
 {"ts": 1797739999.8, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 3}
 {"ts": 1797740180.3, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 4}
 {"ts": 1797740360.8, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 5}
+{"ts": 1797740541.2, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 6}
+{"ts": 1797740541.2, "kind": "status", "event": "exit_blocked", "blocked_min": 12.0}

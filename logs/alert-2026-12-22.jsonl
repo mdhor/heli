@@ -2,3 +2,4 @@
 {"ts": 1797917964.9, "kind": "alert", "hex": "4783b2", "label": "DOC41 / LN-ODM / A139", "eta_min": 3.25, "dist_km": 8.02, "off": 0.04, "closing_kmh": 274.23, "xt_km": 0.01, "dry_run": false, "quiet": false}
 {"ts": 1797930039.9, "kind": "alert", "hex": "478528", "label": "LNONU / LN-ONU / S92", "eta_min": 7.76, "dist_km": 20.78, "off": 5.1, "closing_kmh": 199.25, "xt_km": 1.85, "dry_run": false, "quiet": true}
 {"ts": 1797950130.4, "kind": "alert", "hex": "478eae", "label": "DOC42 / LN-OTJ / EC45", "eta_min": 13.03, "dist_km": 37.72, "off": 1.54, "closing_kmh": 196.36, "xt_km": 1.01, "dry_run": false, "quiet": true}
+{"ts": 1797966517.4, "kind": "alert", "hex": "4783b2", "label": "DOC41 / LN-ODM / A139", "eta_min": 3.25, "dist_km": 8.36, "off": 0.52, "closing_kmh": 287.04, "xt_km": 0.08, "dry_run": false, "quiet": false}

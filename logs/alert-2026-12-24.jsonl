@@ -1,1 +1,2 @@
 {"ts": 1798109235.4, "kind": "alert", "hex": "478131", "label": "SAVER40 / 0283 / EH10", "eta_min": 16.52, "dist_km": 55.34, "off": 2.78, "closing_kmh": 221.11, "xt_km": 2.68, "dry_run": false, "quiet": true}
+{"ts": 1798127867.0, "kind": "alert", "hex": "4783b2", "label": "DOC41 / LN-ODM / A139", "eta_min": 4.16, "dist_km": 11.92, "off": 0.17, "closing_kmh": 269.01, "xt_km": 0.04, "dry_run": false, "quiet": false}

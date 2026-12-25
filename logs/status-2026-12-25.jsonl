@@ -51,3 +51,10 @@
 {"ts": 1798210643.1, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 6, "n_heli": 0}
 {"ts": 1798212143.2, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 2, "n_heli": 0}
 {"ts": 1798213643.2, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 2, "n_heli": 0}
+{"ts": 1798215023.2, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 1}
+{"ts": 1798215083.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 2}
+{"ts": 1798215204.2, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 3}
+{"ts": 1798215384.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 4}
+{"ts": 1798215565.2, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 5}
+{"ts": 1798215745.7, "kind": "status", "event": "rate_limited", "http_status": 429, "retry_after": null, "error": "HTTP Error 429: Too Many Requests", "fails": 6}
+{"ts": 1798215745.7, "kind": "status", "event": "exit_blocked", "blocked_min": 12.0}

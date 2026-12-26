@@ -11,3 +11,5 @@
 {"ts": 1798256476.2, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}
 {"ts": 1798258006.2, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 0, "n_heli": 0}
 {"ts": 1798259536.2, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 1, "n_heli": 0}
+{"ts": 1798261066.2, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 0, "n_heli": 0}
+{"ts": 1798262566.2, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}

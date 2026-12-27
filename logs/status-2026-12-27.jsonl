@@ -1,2 +1,4 @@
 {"ts": 1798330174.5, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 1, "n_heli": 0}
 {"ts": 1798331674.5, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}
+{"ts": 1798333174.5, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}
+{"ts": 1798334704.4, "kind": "status", "event": "heartbeat", "polls": 51, "n_ac": 0, "n_heli": 0}

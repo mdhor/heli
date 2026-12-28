@@ -1,2 +1,3 @@
 {"ts": 1798416753.9, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 0, "n_heli": 0}
 {"ts": 1798418254.1, "kind": "status", "event": "heartbeat", "polls": 50, "n_ac": 1, "n_heli": 0}
+{"ts": 1798418913.6, "kind": "status", "event": "stop", "reason": "max_runtime"}

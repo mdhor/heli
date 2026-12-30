@@ -1,1 +1,2 @@
 {"ts": 1798627477.8, "kind": "alert", "hex": "4aaa68", "label": "DFL5940 / SE-JSH / A169", "eta_min": 27.75, "dist_km": 110.25, "off": 1.65, "closing_kmh": 252.03, "xt_km": 3.17, "dry_run": false, "quiet": true}
+{"ts": 1798674689.7, "kind": "alert", "hex": "47c00d", "label": "DOC15 / LN-OUE / EC35", "eta_min": 20.42, "dist_km": 80.5, "off": 1.44, "closing_kmh": 255.32, "xt_km": 2.02, "dry_run": false, "quiet": false}

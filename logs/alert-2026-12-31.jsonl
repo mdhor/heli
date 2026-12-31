@@ -1,1 +1,2 @@
 {"ts": 1798726038.8, "kind": "alert", "hex": "478eae", "label": "DOC42 / LN-OTJ / EC45", "eta_min": 12.04, "dist_km": 47.18, "off": 0.22, "closing_kmh": 268.59, "xt_km": 0.18, "dry_run": false, "quiet": true}
+{"ts": 1798735562.6, "kind": "alert", "hex": "478f09", "label": "DOC41 / LN-OTH / EC45", "eta_min": 3.54, "dist_km": 8.12, "off": 1.58, "closing_kmh": 238.45, "xt_km": 0.22, "dry_run": false, "quiet": false}
